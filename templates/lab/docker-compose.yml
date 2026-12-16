@@ -1,0 +1,36 @@
+# Lab cap-__CAP__-__NOMBRE__
+# Convenciones: docs/convenciones.md
+# Topología de base: cliente (10.__OCTETO__.1.10) <-> servidor (10.__OCTETO__.1.20)
+
+name: cap-__CAP__
+
+services:
+  cliente:
+    image: mentor/toolbox:1.0
+    pull_policy: never # imagen local: no buscarla en Docker Hub
+    container_name: cap-__CAP__-cliente
+    hostname: cliente
+    init: true
+    mem_limit: 128m
+    networks:
+      lan:
+        ipv4_address: 10.__OCTETO__.1.10
+
+  servidor:
+    image: mentor/toolbox:1.0
+    pull_policy: never
+    container_name: cap-__CAP__-servidor
+    hostname: servidor
+    init: true
+    mem_limit: 128m
+    networks:
+      lan:
+        ipv4_address: 10.__OCTETO__.1.20
+
+networks:
+  lan:
+    name: cap-__CAP__-lan
+    internal: true # sin salida a internet; quitar solo si el lab la necesita
+    ipam:
+      config:
+        - subnet: 10.__OCTETO__.1.0/24

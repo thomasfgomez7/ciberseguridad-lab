@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Bash(docker *)",
+      "Bash(docker compose *)",
+      "Bash(make *)",
+      "Bash(./scripts/nuevo-lab.sh *)",
+      "Bash(./scripts/check-arch.sh *)",
+      "Bash(./scripts/check-lab-seguro.sh *)",
+      "Bash(./scripts/limpiar-todo.sh)",
+      "Bash(scripts/nuevo-lab.sh *)",
+      "Bash(scripts/check-arch.sh *)",
+      "Bash(scripts/check-lab-seguro.sh *)",
+      "Bash(scripts/limpiar-todo.sh)",
+      "Bash(git status *)",
+      "Bash(git diff *)",
+      "Bash(git log *)",
+      "Bash(git add *)",
+      "Bash(git commit *)"
+    ],
+    "ask": [
+      "Bash(git push *)",
+      "Bash(gh *)",
+      "Bash(brew *)",
+      "Bash(port *)",
+      "Bash(mas *)",
+      "Bash(pip *)",
+      "Bash(pip3 *)",
+      "Bash(python -m pip *)",
+      "Bash(python3 -m pip *)",
+      "Bash(pipx *)",
+      "Bash(uv *)",
+      "Bash(npm *)",
+      "Bash(npx *)",
+      "Bash(pnpm *)",
+      "Bash(yarn *)",
+      "Bash(go install *)",
+      "Bash(cargo install *)",
+      "Bash(gem install *)",
+      "Bash(installer *)",
+      "Bash(softwareupdate *)",
+      "Bash(xcode-select --install)"
+    ],
+    "deny": [
+      "Read(~/.ssh/**)",
+      "Read(~/.aws/**)",
+      "Read(~/.config/gcloud/**)",
+      "Read(~/.kube/**)",
+      "Bash(sudo *)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|Read|Grep|Glob",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3",
+            "args": ["-I", "${CLAUDE_PROJECT_DIR}/.claude/hooks/guardia.py"],
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

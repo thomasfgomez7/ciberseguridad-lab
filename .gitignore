@@ -1,0 +1,48 @@
+# --- Secretos ---------------------------------------------------------------
+# Las claves privadas que se generan en los labs nunca se versionan.
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+# Claves sin extensión: SSH (id_ed25519, id_rsa...) y WireGuard (privatekey).
+id_rsa*
+id_ed25519*
+id_ecdsa*
+!id_*.pub
+privatekey
+*.privatekey
+
+# --- Capturas de red --------------------------------------------------------
+# Por defecto no se versiona ninguna captura: pesan y pueden contener credenciales.
+*.pcap
+*.pcapng
+# Excepción: evidencias de los labs, SOLO si pesan menos de 5 MB.
+# Git no puede filtrar por tamaño, así que antes del commit hay que revisarlo:
+#   find labs -path '*/evidencias/*.pcap' -size +5M
+# Si aparece alguna, recortala con un filtro: tcpdump -r grande.pcap -w chica.pcap '<filtro>'
+!labs/**/evidencias/*.pcap
+
+# --- Volúmenes y datos de contenedores --------------------------------------
+labs/**/data/
+labs/**/volumes/
+labs/**/volumenes/
+
+# --- macOS ------------------------------------------------------------------
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+
+# --- Python -----------------------------------------------------------------
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# --- Claude Code: ajustes personales ----------------------------------------
+.claude/settings.local.json
+CLAUDE.local.md
