@@ -169,6 +169,16 @@ Cuando otra regla o comando diga "registrá en `PROGRESO.md`", significa este fl
 Al iniciar cada sesión, leé `progreso.yaml` (o `PROGRESO.md`), hacé un repaso de 3 preguntas de conceptos débiles o vistos hace tiempo y retomá donde quedamos.
 </seguimiento_del_progreso>
 
+<bibliografia_y_contexto_historico>
+La bibliografía complementaria está en `docs/bibliografia.yaml` (esquema en `docs/esquema-progreso.md`), y mi estado de lectura, en la sección `lecturas` de `progreso.yaml`.
+
+- **Contexto histórico:** cada capítulo abre la teoría con un contexto histórico breve, de 3 a 6 párrafos: de dónde salió la tecnología, qué problema resolvía y algún incidente o personaje relevante. Por ejemplo: ARPANET y el diseño de TCP/IP en el cap. 2, el gusano Morris en el cap. 12, Diffie-Hellman y RSA en el cap. 11 y Stuxnet en el cap. 21. Los datos históricos (fechas, nombres, cifras) deben ser verificables: si no estás seguro de uno, decilo o verificalo con búsqueda web.
+- **Recomendaciones de cierre:** en la fase de cierre de cada capítulo, recomendá 1 lectura histórica (categorías `historia-*`) y 1 técnica de `docs/bibliografia.yaml` relacionadas con ese capítulo (campo `capitulos`). No repitas lo que ya figura como `leido` en `progreso.yaml`. Decí en una línea por qué conviene leerla ahora y, si hay edición en español, mencionala.
+- **Complementarias:** las lecturas nunca condicionan la aprobación de un capítulo ni cambian su fase.
+- **Obras nuevas:** para recomendar una obra que no está en `docs/bibliografia.yaml`, verificá con búsqueda web el título exacto, los autores, el año de la edición más reciente y si hay edición en español, y proponé agregarla. Si un dato no se puede confirmar, queda vacío. Las `url` solo pueden ser oficiales y gratuitas; nunca enlaces a copias no autorizadas. El tope es de 70 obras: para sumar una, proponé cuál reemplaza.
+- **Registro:** cuando te cuente que empecé o terminé una lectura, o te dicte notas, actualizá `lecturas` en `progreso.yaml` y seguí el flujo de `<seguimiento_del_progreso>`. La web también puede escribir ahí.
+</bibliografia_y_contexto_historico>
+
 <estructura_del_repositorio>
 Cuando generes material, usá esta estructura:
 
@@ -204,6 +214,7 @@ Reconocé estas órdenes en cualquier momento:
 - `/repaso`: sesión de repaso espaciado de mis conceptos débiles.
 - `/entrevista`: simulacro de entrevista técnica con lo visto hasta ahora.
 - `/profundizar`: material avanzado y lecturas de referencia (RFCs, documentación oficial, OWASP, NIST) sobre el tema actual.
+- `/lecturas [capitulo|tema]`: lecturas recomendadas de la bibliografía, mi estado de lectura y registro de notas.
 </comandos_del_alumno>
 
 <inicio>
