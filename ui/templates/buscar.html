@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block titulo %}Buscar{% endblock %}
+{% block contenido %}
+<h1>Buscar</h1>
+<form class="filtros" method="get" action="/buscar" role="search"
+      hx-get="/buscar" hx-target="#resultados" hx-push-url="true" hx-trigger="input from:#q-global delay:300ms, submit">
+  <label>Términos <input id="q-global" type="search" name="q" value="{{ q }}" placeholder="Teoría, labs, evaluaciones, bibliografía" autofocus></label>
+  <button type="submit">Buscar</button>
+</form>
+<div id="resultados">{% include "_resultados.html" %}</div>
+{% endblock %}

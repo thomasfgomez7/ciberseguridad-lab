@@ -1,0 +1,11 @@
+{% if q %}
+  <p class="meta" aria-live="polite">{{ resultados|length }} resultado(s) para «{{ q }}»{% if resultados|length >= 60 %} (se muestran los primeros 60){% endif %}</p>
+  <ol class="resultados">
+    {% for r in resultados %}
+      <li><span class="etiqueta">{{ r.tipo }}</span> <a href="{{ r.enlace }}">{{ r.titulo }}</a>
+        <p class="fragmento">{{ r.fragmento|safe }}</p></li>
+    {% else %}<li class="vacio">Sin resultados. Todos los términos tienen que aparecer en el mismo archivo.</li>{% endfor %}
+  </ol>
+{% else %}
+  <p class="vacio">Escribí al menos una palabra de dos letras. Se buscan todas a la vez, sin distinguir mayúsculas.</p>
+{% endif %}

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titulo %}Mentor{% endblock %} · Lab de ciberseguridad</title>
+  {# htmx: sin eval, sin <script> en respuestas y sin estilos inline propios, para respetar la CSP #}
+  <meta name="htmx-config" content='{"allowEval":false,"allowScriptTags":false,"includeIndicatorStyles":false,"selfRequestsOnly":true,"historyCacheSize":0}'>
+  <link rel="stylesheet" href="/static/css/app.css">
+  <link rel="stylesheet" href="/static/css/pygments.css">
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <script src="/static/js/tema.js"></script>
+  <script src="/static/vendor/htmx-2.0.11.min.js" defer></script>
+  <script src="/static/js/app.js" defer></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <header class="barra">
+    <a class="marca" href="/">Lab<span>·</span>Mentor</a>
+    <nav aria-label="Principal">
+      {% set enlaces = [("inicio", "/", "Inicio"), ("programa", "/programa", "Programa"),
+                        ("laboratorios", "/laboratorios", "Laboratorios"), ("evaluaciones", "/evaluaciones", "Evaluaciones"),
+                        ("bibliografia", "/bibliografia", "Bibliografía"), ("cheatsheets", "/cheatsheets", "Cheat sheets"),
+                        ("temas", "/temas", "Temas")] %}
+      {% for clave, href, texto in enlaces %}
+        <a href="{{ href }}"{% if activo == clave %} aria-current="page"{% endif %}>{{ texto }}</a>
+      {% endfor %}
+    </nav>
+    <form class="buscador" action="/buscar" method="get" role="search">
+      <input type="search" name="q" placeholder="Buscar…" aria-label="Buscar en todo el contenido" value="{{ q if activo == 'buscar' else '' }}">
+    </form>
+    <button class="tema" type="button" id="boton-tema" aria-label="Cambiar entre modo claro y oscuro" title="Modo claro / oscuro">◐</button>
+  </header>
+  <main id="contenido">
+    {% block contenido %}{% endblock %}
+  </main>
+  <footer class="pie">
+    Solo lectura · escucha en 127.0.0.1 · los datos salen de <code>progreso.yaml</code> y del repo, releídos en cada visita.
+  </footer>
+</body>
+</html>

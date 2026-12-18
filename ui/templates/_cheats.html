@@ -1,0 +1,14 @@
+{% if bloques %}
+  {% for cap, doc in bloques %}
+    <section class="cheat">
+      <h2><a href="/capitulo/{{ cap.numero }}?seccion=cheatsheet">Cap. {{ cap.numero }}. {{ cap.titulo }}</a></h2>
+      <div class="prosa">{{ doc.html|safe }}</div>
+    </section>
+  {% endfor %}
+{% elif q %}
+  <p class="vacio">Ninguna línea contiene «{{ q }}».</p>
+{% elif not aprobados %}
+  <p class="vacio">Todavía no aprobaste ningún capítulo. Las cheat sheets aparecen acá a medida que los cerrás.</p>
+{% else %}
+  <p class="vacio">Los capítulos aprobados no tienen sección "Cheat sheet" en su teoría.</p>
+{% endif %}

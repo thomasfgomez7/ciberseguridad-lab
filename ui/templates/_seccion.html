@@ -1,0 +1,123 @@
+{% from "_macros.html" import toc, estado_lab, nota_eval %}
+<nav class="pestanias" aria-label="Secciones del capítulo">
+  {% for clave, texto in secciones %}
+    <a href="/capitulo/{{ num }}?seccion={{ clave }}"
+       hx-get="/capitulo/{{ num }}?seccion={{ clave }}" hx-target="#panel" hx-push-url="true"
+       {% if clave == seccion %}aria-current="page"{% endif %}>{{ texto }}{% if clave == "solucion" and not ecap.solucion_desbloqueada %} <span aria-label="bloqueada">🔒</span>{% endif %}</a>
+  {% endfor %}
+</nav>
+
+<section class="seccion">
+{% if seccion == "objetivos" %}
+  <div class="prosa">
+    <h2>Objetivos</h2>
+    <p>{{ md(cap.objetivos) }}</p>
+    {% if cap.lab %}<h2>Laboratorio</h2><p>{{ md(cap.lab) }}</p>{% endif %}
+    <h2>Fases</h2>
+    <ol class="fases vertical">
+      {% for f, hecha in fases %}
+        <li class="{{ 'hecha' if hecha }} {{ 'actual' if p.actual.capitulo == num and p.actual.fase == f }}">{{ NOMBRES_FASE[f] }}{% if hecha %} ✓{% endif %}</li>
+      {% endfor %}
+    </ol>
+    {% if ecap.fast_track %}<p class="aviso">Marcado como <strong>fast-track</strong> por el diagnóstico: igual se hace la evaluación completa.</p>{% endif %}
+    {% if ecap.notas %}<p>{{ md(ecap.notas) }}</p>{% endif %}
+  </div>
+
+{% elif seccion == "teoria" %}
+  {% if doc %}
+    <div class="con-toc">
+      {{ toc(doc) }}
+      <article class="prosa">{{ doc.html|safe }}</article>
+    </div>
+  {% else %}
+    <p class="vacio">Todavía no hay teoría para este capítulo. El mentor la escribe en <code>teoria/cap-{{ "%02d"|format(num) }}-*.md</code> al llegar a esa fase.</p>
+  {% endif %}
+
+{% elif seccion == "lab" %}
+  {% if not lab.existe %}
+    <p class="vacio">El lab todavía no existe. Lo crea el mentor con <code>/lab</code> cuando llegues a esa fase.</p>
+  {% else %}
+    <div class="lab-cab">
+      {{ estado_lab(lab.estado) }}
+      {% if lab.memoria_mb %}<span class="meta">Memoria máxima estimada: {{ lab.memoria_mb }} MB (suma de <code>mem_limit</code>)</span>{% endif %}
+      <span class="meta">Levantarlo: <code>{{ lab.comando_up }}</code></span>
+    </div>
+    <h2>Última verificación</h2>
+    {% if lab.verify %}
+      <div class="verify {{ 'ok' if lab.verify.codigo_salida == 0 else 'falla' }}">
+        <p><strong>{{ lab.verify.resumen or ("OK" if lab.verify.codigo_salida == 0 else "Con fallas") }}</strong>
+          <span class="meta">{{ lab.verify.fecha }} · código de salida {{ lab.verify.codigo_salida }}</span></p>
+        <ul class="checks">
+          {% for c in lab.verify.ok %}<li class="ok">✅ {{ c }}</li>{% endfor %}
+          {% for c in lab.verify.fallidos %}<li class="falla">❌ {{ c.check }}{% if c.sintoma %} — {{ c.sintoma }}{% endif %}</li>{% endfor %}
+        </ul>
+      </div>
+    {% else %}
+      <p class="vacio">Sin ejecuciones registradas. Corré <code>make verify CAP={{ "%02d"|format(num) }}</code>.</p>
+    {% endif %}
+    {% if lab.contenedores %}
+      <h2>Contenedores</h2>
+      <table><thead><tr><th>Nombre</th><th>Estado</th><th>Imagen</th></tr></thead><tbody>
+        {% for c in lab.contenedores %}<tr><td><code>{{ c.nombre }}</code></td><td>{{ c.detalle }}</td><td><code>{{ c.imagen }}</code></td></tr>{% endfor %}
+      </tbody></table>
+    {% elif not docker.disponible %}<p class="meta">Docker: {{ docker.error }}</p>{% endif %}
+    {% if readme %}
+      <div class="con-toc">{{ toc(readme) }}<article class="prosa">{{ readme.html|safe }}</article></div>
+    {% endif %}
+    {% if fuentes %}
+      <h2>Archivos del lab</h2>
+      {% for a, codigo in fuentes %}
+        <details class="fuente"{% if loop.first %} open{% endif %}>
+          <summary><code>{{ a.relativa }}</code></summary>
+          {{ codigo }}
+        </details>
+      {% endfor %}
+    {% endif %}
+  {% endif %}
+
+{% elif seccion == "desafio" %}
+  {% if doc %}<article class="prosa">{{ doc.html|safe }}</article>
+  {% else %}<p class="vacio">Todavía no hay desafío. Llega con el lab, en <code>desafio.md</code>.</p>{% endif %}
+
+{% elif seccion == "evaluaciones" %}
+  <h2>Intentos</h2>
+  {% if intentos %}
+    <table>
+      <thead><tr><th>Fecha</th><th>Tipo</th><th>Nota</th><th>Preguntas falladas</th></tr></thead>
+      <tbody>
+      {% for e in intentos %}
+        <tr><td>{{ e.fecha }}</td><td>{{ TIPOS_EVAL[e.tipo] }}</td><td>{{ nota_eval(e) }}</td>
+          <td>{% if e.preguntas_falladas %}<ul class="compacta">{% for q in e.preguntas_falladas %}<li>{{ q }}</li>{% endfor %}</ul>{% else %}—{% endif %}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  {% else %}<p class="vacio">Sin intentos registrados.</p>{% endif %}
+  <h2>Enunciados y correcciones</h2>
+  {% if archivos %}
+    <ul class="lista">{% for a in archivos %}<li><a href="/archivo/{{ a.relativa }}">{{ a.relativa }}</a></li>{% endfor %}</ul>
+  {% else %}<p class="vacio">No hay archivos en <code>evaluaciones/</code> para este capítulo.</p>{% endif %}
+
+{% elif seccion == "cheatsheet" %}
+  {% if doc %}<article class="prosa">{{ doc.html|safe }}</article>
+  {% else %}<p class="vacio">Sin cheat sheet todavía: sale de la sección "Cheat sheet" (o "Comandos clave") de la teoría, en la fase de cierre.</p>{% endif %}
+
+{% elif seccion == "bibliografia" %}
+  <p class="intro">Lecturas complementarias: nunca condicionan la aprobación. En el cierre, el mentor recomienda una histórica y una técnica.</p>
+  <div class="dos-columnas">
+    <div><h2>Históricas</h2>
+      <ul class="lista">{% for o in historicas %}<li><a href="/bibliografia#obra-{{ o.id }}">{{ o.titulo }}</a> <span class="meta">{{ o.autores|join(", ") }}{% if o.anio %} · {{ o.anio }}{% endif %} · {{ TIPOS_OBRA[o.tipo] }}</span></li>{% else %}<li class="vacio">Ninguna.</li>{% endfor %}</ul></div>
+    <div><h2>Técnicas</h2>
+      <ul class="lista">{% for o in tecnicas %}<li><a href="/bibliografia#obra-{{ o.id }}">{{ o.titulo }}</a> <span class="meta">{{ o.autores|join(", ") }}{% if o.anio %} · {{ o.anio }}{% endif %} · {{ TIPOS_OBRA[o.tipo] }}</span></li>{% else %}<li class="vacio">Ninguna.</li>{% endfor %}</ul></div>
+  </div>
+
+{% elif seccion == "solucion" %}
+  {% if not ecap.solucion_desbloqueada %}
+    <div class="bloqueo">
+      <p>🔒 <strong>Solución bloqueada.</strong></p>
+      <p>Se desbloquea cuando resolvés el ejercicio o pedís <code>/solucion</code> al mentor, igual que en sus reglas. La web nunca muestra <code>soluciones/</code> antes.</p>
+    </div>
+  {% elif soluciones %}
+    <ul class="lista">{% for a in soluciones %}<li><a href="/archivo/{{ a.relativa }}">{{ a.relativa }}</a></li>{% endfor %}</ul>
+  {% else %}<p class="vacio">Desbloqueada, pero no hay archivos en <code>soluciones/</code> para este capítulo.</p>{% endif %}
+{% endif %}
+</section>

@@ -1,0 +1,1077 @@
+# Bibliografía complementaria del programa. Esquema: docs/esquema-progreso.md
+# Datos verificados con búsqueda web el 2026-12-18. Lo que no se pudo confirmar queda vacío.
+# `anio` es el de la edición más reciente confirmada. `url`, solo si es oficial y gratuita.
+# Las lecturas son complementarias: nunca condicionan la aprobación de un capítulo.
+version: 1
+obras:
+
+  # --- Historia de la computación -----------------------------------------------------
+
+  - id: code-petzold
+    titulo: "Code: The Hidden Language of Computer Hardware and Software"
+    autores: [Charles Petzold]
+    anio: 2022
+    tipo: libro
+    categoria: historia-computacion
+    idioma: en
+    capitulos: [0, 1, 2]
+    nivel: introductorio
+    por_que_leerlo: >-
+      Construye una computadora desde el código Morse y los relés hasta la CPU. Es la mejor forma
+      de entender bits, codificación y binario antes de ver tramas y subnetting. La 2.ª edición suma
+      capítulos y animaciones.
+    acceso: pago
+
+  - id: los-innovadores
+    titulo: "The Innovators: How a Group of Hackers, Geniuses, and Geeks Created the Digital Revolution"
+    autores: [Walter Isaacson]
+    anio: 2014
+    tipo: libro
+    categoria: historia-computacion
+    idioma: en
+    edicion_es: "Los innovadores (Debate, 2014)"
+    capitulos: [0, 2, 4]
+    nivel: introductorio
+    por_que_leerlo: >-
+      Recorre de Ada Lovelace a la web mostrando que la computación e internet fueron obras
+      colectivas. Da contexto a ARPANET, la conmutación de paquetes y la web, que reaparecen en
+      todo el Módulo 1.
+    acceso: pago
+
+  - id: hackers-levy
+    titulo: "Hackers: Heroes of the Computer Revolution"
+    autores: [Steven Levy]
+    anio: 2010
+    tipo: libro
+    categoria: historia-computacion
+    idioma: en
+    capitulos: [0, 12, 13, 14]
+    nivel: introductorio
+    por_que_leerlo: >-
+      Origen de la ética hacker en el MIT, los phreakers y la industria del software personal.
+      Explica de dónde viene la palabra "hacker" y por qué la cultura de compartir choca con el
+      control de acceso.
+    acceso: pago
+
+  - id: soul-new-machine
+    titulo: "The Soul of a New Machine"
+    autores: [Tracy Kidder]
+    anio: 1981
+    tipo: libro
+    categoria: historia-computacion
+    idioma: en
+    capitulos: [0, 22]
+    nivel: introductorio
+    por_que_leerlo: >-
+      Crónica, ganadora del Pulitzer, de un equipo de Data General que diseña una minicomputadora
+      bajo presión. Es una lectura clásica sobre cómo trabajan los equipos de ingeniería, con
+      plazos, deuda técnica y depuración.
+    acceso: pago
+
+  - id: turings-cathedral
+    titulo: "Turing's Cathedral: The Origins of the Digital Universe"
+    autores: [George Dyson]
+    anio: 2012
+    tipo: libro
+    categoria: historia-computacion
+    idioma: en
+    edicion_es: "La catedral de Turing"
+    capitulos: [0]
+    nivel: intermedio
+    por_que_leerlo: >-
+      Historia de la máquina de von Neumann en Princeton y del nacimiento del programa almacenado
+      en memoria. Ayuda a entender por qué datos y código comparten memoria, la raíz de muchas
+      vulnerabilidades.
+    acceso: pago
+
+  - id: dream-machine
+    titulo: "The Dream Machine"
+    autores: [M. Mitchell Waldrop]
+    anio: 2018
+    tipo: libro
+    categoria: historia-computacion
+    idioma: en
+    capitulos: [0, 2, 5]
+    nivel: intermedio
+    por_que_leerlo: >-
+      Biografía de J. C. R. Licklider y de la visión de la computación interactiva y en red que
+      financió ARPA. Explica las decisiones institucionales detrás de ARPANET. Stripe Press la
+      reeditó en 2018.
+    acceso: pago
+
+  - id: the-information
+    titulo: "The Information: A History, a Theory, a Flood"
+    autores: [James Gleick]
+    anio: 2011
+    tipo: libro
+    categoria: historia-computacion
+    idioma: en
+    edicion_es: "La información: historia y realidad (Crítica, 2013)"
+    capitulos: [1, 11]
+    nivel: intermedio
+    por_que_leerlo: >-
+      De los tambores africanos a Shannon: qué es la información y cómo se codifica, transmite y
+      comprime. Da base conceptual a la entropía, que reaparece en criptografía y en contraseñas.
+    acceso: pago
+
+  - id: revolution-os
+    titulo: "Revolution OS"
+    autores: [J. T. S. Moore]
+    anio: 2001
+    tipo: documental
+    categoria: historia-computacion
+    idioma: en
+    capitulos: [0, 19, 22]
+    nivel: introductorio
+    por_que_leerlo: >-
+      Historia de GNU, Linux y el movimiento open source contada por Stallman, Torvalds, Raymond y
+      Perens. Todo el laboratorio corre sobre ese software, y la cadena de suministro del cap. 22
+      depende de él.
+    acceso: pago
+
+  # --- Historia de internet y las redes ------------------------------------------------
+
+  - id: where-wizards
+    titulo: "Where Wizards Stay Up Late: The Origins of the Internet"
+    autores: [Katie Hafner, Matthew Lyon]
+    anio: 1998
+    tipo: libro
+    categoria: historia-internet
+    idioma: en
+    capitulos: [1, 2, 3]
+    nivel: introductorio
+    por_que_leerlo: >-
+      La historia de ARPANET contada por sus protagonistas: BBN, los IMP y el primer mensaje entre
+      UCLA y Stanford. Es el mejor contexto narrativo para la conmutación de paquetes y TCP/IP.
+    acceso: pago
+
+  - id: inventing-internet
+    titulo: "Inventing the Internet"
+    autores: [Janet Abbate]
+    anio: 1999
+    tipo: libro
+    categoria: historia-internet
+    idioma: en
+    capitulos: [2, 3, 5]
+    nivel: intermedio
+    por_que_leerlo: >-
+      Historia académica de cómo ARPANET se volvió internet: la pelea entre TCP/IP y los
+      estándares OSI y el papel de militares y universidades. Explica por qué el diseño no previó
+      la seguridad.
+    acceso: biblioteca
+
+  - id: weaving-the-web
+    titulo: "Weaving the Web"
+    autores: [Tim Berners-Lee, Mark Fischetti]
+    anio: 1999
+    tipo: libro
+    categoria: historia-internet
+    idioma: en
+    edicion_es: "Tejiendo la red (Siglo XXI, 2000)"
+    capitulos: [4, 15]
+    nivel: introductorio
+    por_que_leerlo: >-
+      El creador de la web explica cómo y por qué diseñó HTTP, HTML y las URL en el CERN. Sirve de
+      contexto para HTTP en el cap. 4 y para entender las decisiones que hoy explota la seguridad
+      web.
+    acceso: pago
+
+  - id: tubes
+    titulo: "Tubes: A Journey to the Center of the Internet"
+    autores: [Andrew Blum]
+    anio: 2012
+    tipo: libro
+    categoria: historia-internet
+    idioma: en
+    edicion_es: "Tubos"
+    capitulos: [1, 5]
+    nivel: introductorio
+    por_que_leerlo: >-
+      Recorre la infraestructura física de internet: puntos de intercambio, cables submarinos y
+      centros de datos. Da materialidad a los sistemas autónomos y al peering que se ven con BGP.
+    acceso: pago
+
+  - id: rfc-1
+    titulo: "RFC 1: Host Software"
+    autores: [Steve Crocker]
+    anio: 1969
+    tipo: rfc
+    categoria: historia-internet
+    idioma: en
+    capitulos: [0, 4]
+    nivel: introductorio
+    por_que_leerlo: >-
+      El primer RFC, escrito como nota informal entre estudiantes de posgrado. Muestra el origen de
+      la cultura de "pedido de comentarios" que define cómo se estandariza internet hasta hoy.
+    acceso: gratuito
+    url: https://www.rfc-editor.org/rfc/rfc1
+
+  - id: rfc-2555
+    titulo: "RFC 2555: 30 Years of RFCs"
+    autores: [RFC Editor]
+    anio: 1999
+    tipo: rfc
+    categoria: historia-internet
+    idioma: en
+    capitulos: [0, 4]
+    nivel: introductorio
+    por_que_leerlo: >-
+      Testimonios de Crocker, Cerf y otros sobre los primeros treinta años de RFCs. Es una lectura
+      histórica breve que explica cómo y por qué se escriben los documentos que vas a consultar en
+      cada capítulo.
+    acceso: gratuito
+    url: https://www.rfc-editor.org/rfc/rfc2555
+
+  - id: cerf-kahn-1974
+    titulo: "A Protocol for Packet Network Intercommunication"
+    autores: [Vinton G. Cerf, Robert E. Kahn]
+    anio: 1974
+    tipo: paper
+    categoria: historia-internet
+    idioma: en
+    capitulos: [2, 3]
+    nivel: avanzado
+    por_que_leerlo: >-
+      El paper que propuso interconectar redes distintas con gateways y un protocolo común, del que
+      salieron TCP e IP. Leerlo después del cap. 3 permite ver qué ideas sobrevivieron y cuáles no.
+    acceso: biblioteca
+
+  - id: rfc-1631
+    titulo: "RFC 1631: The IP Network Address Translator (NAT)"
+    autores: [Kjeld Borch Egevang, Paul Francis]
+    anio: 1994
+    tipo: rfc
+    categoria: historia-internet
+    idioma: en
+    capitulos: [2, 6]
+    nivel: introductorio
+    por_que_leerlo: >-
+      La propuesta original de NAT, presentada como solución de corto plazo al agotamiento de
+      IPv4. Treinta años después sigue en todas las redes: es un buen caso de cómo un parche se
+      vuelve arquitectura. Hoy está obsoleto por RFC 3022.
+    acceso: gratuito
+    url: https://www.rfc-editor.org/rfc/rfc1631
+
+  - id: lo-and-behold
+    titulo: "Lo and Behold, Reveries of the Connected World"
+    autores: [Werner Herzog]
+    anio: 2016
+    tipo: documental
+    categoria: historia-internet
+    idioma: en
+    capitulos: [0, 4]
+    nivel: introductorio
+    por_que_leerlo: >-
+      Herzog recorre en diez capítulos el origen de internet en UCLA, su fragilidad y sus efectos
+      humanos, con entrevistas a Kleinrock y Mitnick, entre otros. Es una buena puerta de entrada
+      al Módulo 1.
+    acceso: pago
+
+  - id: internets-own-boy
+    titulo: "The Internet's Own Boy: The Story of Aaron Swartz"
+    autores: [Brian Knappenberger]
+    anio: 2014
+    tipo: documental
+    categoria: historia-internet
+    idioma: en
+    capitulos: [14, 17, 23]
+    nivel: introductorio
+    por_que_leerlo: >-
+      La vida de Aaron Swartz y su procesamiento bajo la ley de fraude informático de EE. UU.
+      Ilustra el marco legal del Módulo 4: qué es "acceso no autorizado" y por qué el alcance
+      escrito importa.
+    acceso: gratuito
+    url: https://archive.org/details/TheInternetsOwnBoyTheStoryOfAaronSwartz
+
+  # --- Historia de la seguridad y la criptografía --------------------------------------
+
+  - id: cuckoos-egg
+    titulo: "The Cuckoo's Egg: Tracking a Spy Through the Maze of Computer Espionage"
+    autores: [Clifford Stoll]
+    anio: 1989
+    tipo: libro
+    categoria: historia-seguridad
+    idioma: en
+    edicion_es: "El huevo del cuco (Planeta, 1990)"
+    capitulos: [9, 20, 21, 24]
+    nivel: introductorio
+    por_que_leerlo: >-
+      Un desfase de 75 centavos en la contabilidad lleva a un astrónomo a rastrear a un espía en
+      ARPANET. Es la primera gran historia de detección e investigación de intrusiones, con
+      registros y paciencia.
+    acceso: pago
+
+  - id: hacker-crackdown
+    titulo: "The Hacker Crackdown: Law and Disorder on the Electronic Frontier"
+    autores: [Bruce Sterling]
+    anio: 1992
+    tipo: libro
+    categoria: historia-seguridad
+    idioma: en
+    capitulos: [14, 23]
+    nivel: introductorio
+    por_que_leerlo: >-
+      Las redadas de 1990 contra hackers en EE. UU. y el nacimiento de la EFF. Explica el origen
+      del marco legal y de la relación tensa entre investigadores y fuerzas de seguridad. El autor
+      lo liberó como "literary freeware".
+    acceso: gratuito
+    url: https://www.gutenberg.org/ebooks/101
+
+  - id: ghost-in-the-wires
+    titulo: "Ghost in the Wires: My Adventures as the World's Most Wanted Hacker"
+    autores: [Kevin Mitnick, William L. Simon]
+    anio: 2011
+    tipo: libro
+    categoria: historia-seguridad
+    idioma: en
+    edicion_es: "Un fantasma en el sistema (Capitán Swing)"
+    capitulos: [13, 14, 18]
+    nivel: introductorio
+    por_que_leerlo: >-
+      Las memorias de Mitnick muestran que la ingeniería social abre más puertas que los exploits.
+      Útil para el reconocimiento del cap. 14 y para entender por qué el factor humano entra en el
+      modelo de amenazas.
+    acceso: pago
+
+  - id: code-book
+    titulo: "The Code Book: The Science of Secrecy from Ancient Egypt to Quantum Cryptography"
+    autores: [Simon Singh]
+    anio: 1999
+    tipo: libro
+    categoria: historia-seguridad
+    idioma: en
+    edicion_es: "Los códigos secretos (Debate, 2000)"
+    capitulos: [11]
+    nivel: introductorio
+    por_que_leerlo: >-
+      Historia de la criptografía desde César hasta RSA, con Enigma y el problema de distribuir
+      claves en el centro. Explica por qué Diffie-Hellman fue revolucionario antes de verlo en
+      OpenSSL.
+    acceso: pago
+
+  - id: crypto-levy
+    titulo: "Crypto: How the Code Rebels Beat the Government, Saving Privacy in the Digital Age"
+    autores: [Steven Levy]
+    anio: 2001
+    tipo: libro
+    categoria: historia-seguridad
+    idioma: en
+    capitulos: [8, 11]
+    nivel: introductorio
+    por_que_leerlo: >-
+      Diffie, Hellman, RSA, PGP y las "guerras criptográficas" contra el control estatal. Da el
+      contexto político de la criptografía pública y de por qué TLS existe en todos los navegadores.
+    acceso: pago
+
+  - id: countdown-zero-day
+    titulo: "Countdown to Zero Day: Stuxnet and the Launch of the World's First Digital Weapon"
+    autores: [Kim Zetter]
+    anio: 2014
+    tipo: libro
+    categoria: historia-seguridad
+    idioma: en
+    capitulos: [18, 21]
+    nivel: intermedio
+    por_que_leerlo: >-
+      La investigación de Stuxnet: cuatro zero-days, certificados robados y sabotaje físico en
+      Natanz. Es un caso de estudio completo de explotación, análisis de malware y atribución.
+    acceso: pago
+
+  - id: sandworm
+    titulo: "Sandworm: A New Era of Cyberwar and the Hunt for the Kremlin's Most Dangerous Hackers"
+    autores: [Andy Greenberg]
+    anio: 2019
+    tipo: libro
+    categoria: historia-seguridad
+    idioma: en
+    capitulos: [20, 21, 24]
+    nivel: introductorio
+    por_que_leerlo: >-
+      Los ataques a la red eléctrica ucraniana y NotPetya, contados desde los equipos que los
+      detectaron. Muestra la correlación de indicios y la respuesta a incidentes a escala nacional.
+    acceso: pago
+
+  - id: tracers-in-the-dark
+    titulo: "Tracers in the Dark: The Global Hunt for the Crime Lords of Cryptocurrency"
+    autores: [Andy Greenberg]
+    anio: 2022
+    tipo: libro
+    categoria: historia-seguridad
+    idioma: en
+    capitulos: [21]
+    nivel: introductorio
+    por_que_leerlo: >-
+      Cómo investigadores siguieron transacciones de bitcoin hasta Silk Road y otros mercados.
+      Muestra que la trazabilidad y las líneas de tiempo son la base de la investigación forense.
+    acceso: pago
+
+  - id: dark-territory
+    titulo: "Dark Territory: The Secret History of Cyber War"
+    autores: [Fred Kaplan]
+    anio: 2016
+    tipo: libro
+    categoria: historia-seguridad
+    idioma: en
+    capitulos: [10, 23]
+    nivel: intermedio
+    por_que_leerlo: >-
+      Historia de cómo el gobierno de EE. UU. empezó a pensar la guerra informática, de 1983 en
+      adelante. Sirve para el modelado de amenazas con actores estatales y para la mirada de
+      gobierno del cap. 23.
+    acceso: pago
+
+  - id: this-is-how-they-tell-me
+    titulo: "This Is How They Tell Me the World Ends: The Cyberweapons Arms Race"
+    autores: [Nicole Perlroth]
+    anio: 2021
+    tipo: libro
+    categoria: historia-seguridad
+    idioma: en
+    edicion_es: "Así es como me dicen que acabará el mundo (Tendencias)"
+    capitulos: [14, 18]
+    nivel: introductorio
+    por_que_leerlo: >-
+      El mercado de zero-days: quién los compra, quién los vende y qué pasa cuando se filtran.
+      Complementa la gestión de vulnerabilidades (CVE, CVSS, EPSS) con su economía real.
+    acceso: pago
+
+  - id: cult-dead-cow
+    titulo: "Cult of the Dead Cow: How the Original Hacking Supergroup Might Just Save the World"
+    autores: [Joseph Menn]
+    anio: 2019
+    tipo: libro
+    categoria: historia-seguridad
+    idioma: en
+    capitulos: [14, 18]
+    nivel: introductorio
+    por_que_leerlo: >-
+      Del grupo de Lubbock a Back Orifice, L0pht y el hacktivismo. Explica el nacimiento de la
+      divulgación responsable y del pentesting como profesión.
+    acceso: pago
+
+  - id: fancy-bear-goes-phishing
+    titulo: "Fancy Bear Goes Phishing: The Dark History of the Information Age, in Five Extraordinary Hacks"
+    autores: [Scott J. Shapiro]
+    anio: 2023
+    tipo: libro
+    categoria: historia-seguridad
+    idioma: en
+    capitulos: [10, 12, 15, 16]
+    nivel: intermedio
+    por_que_leerlo: >-
+      Cinco hackeos, del gusano Morris al DNC, analizados por un filósofo del derecho que aprendió
+      a programar. Explica por qué el software es inseguro con argumentos técnicos y no solo con
+      anécdotas.
+    acceso: pago
+
+  - id: internet-worm-spafford
+    titulo: "The Internet Worm Program: An Analysis"
+    autores: [Eugene H. Spafford]
+    anio: 1988
+    tipo: paper
+    categoria: historia-seguridad
+    idioma: en
+    capitulos: [7, 12, 18]
+    nivel: intermedio
+    por_que_leerlo: >-
+      Análisis contemporáneo del gusano Morris: fingerd, sendmail y contraseñas débiles. Cada falla
+      tiene su contraparte en el hardening del cap. 12, y el informe explica las correcciones sin
+      publicar código.
+    acceso: gratuito
+    url: https://www.cerias.purdue.edu/techreports-ssl/public/823.pdf
+
+  - id: new-directions-dh
+    titulo: "New Directions in Cryptography"
+    autores: [Whitfield Diffie, Martin E. Hellman]
+    anio: 1976
+    tipo: paper
+    categoria: historia-seguridad
+    idioma: en
+    capitulos: [11]
+    nivel: avanzado
+    por_que_leerlo: >-
+      El paper que introdujo el intercambio de claves y la idea de criptografía de clave pública.
+      Es breve y sorprendentemente legible: cada handshake TLS del cap. 11 desciende de él.
+    acceso: gratuito
+    url: https://ee.stanford.edu/~hellman/publications/24.pdf
+
+  - id: zero-days-doc
+    titulo: "Zero Days"
+    autores: [Alex Gibney]
+    anio: 2016
+    tipo: documental
+    categoria: historia-seguridad
+    idioma: en
+    capitulos: [18, 21]
+    nivel: introductorio
+    por_que_leerlo: >-
+      Documental sobre Stuxnet con analistas de Symantec y del caso. Muestra en dos horas el ciclo
+      completo de un arma digital: desarrollo, despliegue, descubrimiento y análisis forense.
+    acceso: pago
+
+  # --- Redes ----------------------------------------------------------------------------
+
+  - id: kurose-ross
+    titulo: "Computer Networking: A Top-Down Approach"
+    autores: [James F. Kurose, Keith W. Ross]
+    anio: 2025
+    tipo: libro
+    categoria: redes
+    idioma: en
+    edicion_es: "Redes de computadoras: un enfoque descendente (Pearson)"
+    capitulos: [1, 2, 3, 4, 5, 6, 7, 8]
+    nivel: intermedio
+    por_que_leerlo: >-
+      El libro de texto de referencia para el Módulo 1: va de la aplicación hacia abajo, con
+      ejercicios y laboratorios de Wireshark. La 9.ª edición suma HTTP/3 y QUIC, y su capítulo de
+      seguridad cubre IPsec y firewalls.
+    acceso: pago
+
+  - id: tanenbaum-redes
+    titulo: "Computer Networks"
+    autores: [Andrew S. Tanenbaum, Nick Feamster, David J. Wetherall]
+    anio: 2021
+    tipo: libro
+    categoria: redes
+    idioma: en
+    edicion_es: "Redes de computadoras (Pearson, 5.ª ed., 2012)"
+    capitulos: [1, 2, 3, 4, 5, 7]
+    nivel: intermedio
+    por_que_leerlo: >-
+      El otro clásico, organizado de abajo hacia arriba (capa física primero). Complementa a
+      Kurose en capa de enlace y routing, y la 6.ª edición actualiza seguridad, 4G y 5G.
+    acceso: pago
+
+  - id: tcpip-illustrated-1
+    titulo: "TCP/IP Illustrated, Volume 1: The Protocols"
+    autores: [Kevin R. Fall, W. Richard Stevens]
+    anio: 2011
+    tipo: libro
+    categoria: redes
+    idioma: en
+    capitulos: [2, 3]
+    nivel: avanzado
+    por_que_leerlo: >-
+      Cada protocolo explicado con capturas reales de paquetes. Es la referencia para entender los
+      estados de TCP, las retransmisiones y la fragmentación a nivel de bytes.
+    acceso: pago
+
+  - id: practical-packet-analysis
+    titulo: "Practical Packet Analysis: Using Wireshark to Solve Real-World Network Problems"
+    autores: [Chris Sanders]
+    anio: 2017
+    tipo: libro
+    categoria: redes
+    idioma: en
+    capitulos: [0, 1, 3, 9]
+    nivel: introductorio
+    por_que_leerlo: >-
+      Wireshark aplicado a casos reales de troubleshooting y de seguridad. Es el compañero
+      práctico de cada captura que vas a hacer en los labs.
+    acceso: pago
+
+  - id: rfc-791
+    titulo: "RFC 791: Internet Protocol"
+    autores: [Jon Postel]
+    anio: 1981
+    tipo: rfc
+    categoria: redes
+    idioma: en
+    capitulos: [2]
+    nivel: intermedio
+    por_que_leerlo: >-
+      La especificación original de IPv4: el formato del header, la fragmentación y el TTL. Leer
+      la sección 3.1 con una captura abierta al lado fija cada campo.
+    acceso: gratuito
+    url: https://www.rfc-editor.org/rfc/rfc791
+
+  - id: rfc-8200
+    titulo: "RFC 8200: Internet Protocol, Version 6 (IPv6) Specification"
+    autores: [Steve Deering, Bob Hinden]
+    anio: 2017
+    tipo: rfc
+    categoria: redes
+    idioma: en
+    capitulos: [2]
+    nivel: intermedio
+    por_que_leerlo: >-
+      La especificación vigente de IPv6: header fijo, extension headers y fragmentación solo en el
+      origen. Ayuda a ver qué problemas de IPv4 resolvieron y cuáles abrieron.
+    acceso: gratuito
+    url: https://www.rfc-editor.org/rfc/rfc8200
+
+  - id: rfc-9293
+    titulo: "RFC 9293: Transmission Control Protocol (TCP)"
+    autores: [Wesley Eddy]
+    anio: 2022
+    tipo: rfc
+    categoria: redes
+    idioma: en
+    capitulos: [3]
+    nivel: avanzado
+    por_que_leerlo: >-
+      La especificación consolidada de TCP (STD 7), que reemplaza a RFC 793. El diagrama de estados
+      y la sección del handshake son la referencia para el lab del cap. 3.
+    acceso: gratuito
+    url: https://www.rfc-editor.org/rfc/rfc9293
+
+  - id: rfc-1035
+    titulo: "RFC 1035: Domain Names - Implementation and Specification"
+    autores: [Paul Mockapetris]
+    anio: 1987
+    tipo: rfc
+    categoria: redes
+    idioma: en
+    capitulos: [4]
+    nivel: intermedio
+    por_que_leerlo: >-
+      Define el formato de los mensajes DNS y de los registros. Con `dig` y una captura, permite
+      leer cada sección de una respuesta y entender el envenenamiento de caché.
+    acceso: gratuito
+    url: https://www.rfc-editor.org/rfc/rfc1035
+
+  - id: rfc-2131
+    titulo: "RFC 2131: Dynamic Host Configuration Protocol"
+    autores: [Ralph Droms]
+    anio: 1997
+    tipo: rfc
+    categoria: redes
+    idioma: en
+    capitulos: [4]
+    nivel: intermedio
+    por_que_leerlo: >-
+      El intercambio DISCOVER, OFFER, REQUEST y ACK, y por qué DHCP no autentica nada. Explica de
+      dónde salen los ataques de servidor DHCP falso.
+    acceso: gratuito
+    url: https://www.rfc-editor.org/rfc/rfc2131
+
+  - id: rfc-3022
+    titulo: "RFC 3022: Traditional IP Network Address Translator (Traditional NAT)"
+    autores: [Pyda Srisuresh, Kjeld Egevang]
+    anio: 2001
+    tipo: rfc
+    categoria: redes
+    idioma: en
+    capitulos: [6]
+    nivel: intermedio
+    por_que_leerlo: >-
+      Define NAT básico y NAPT (PAT) y sus limitaciones. Sirve para separar qué hace NAT de lo que
+      hace un firewall, una confusión muy común.
+    acceso: gratuito
+    url: https://www.rfc-editor.org/rfc/rfc3022
+
+  - id: rfc-4271
+    titulo: "RFC 4271: A Border Gateway Protocol 4 (BGP-4)"
+    autores: [Yakov Rekhter, Tony Li, Susan Hares]
+    anio: 2006
+    tipo: rfc
+    categoria: redes
+    idioma: en
+    capitulos: [5]
+    nivel: avanzado
+    por_que_leerlo: >-
+      La especificación de BGP: sesiones, atributos y proceso de decisión. Con el lab de FRRouting,
+      ayuda a entender por qué el BGP hijacking es posible sin RPKI.
+    acceso: gratuito
+    url: https://www.rfc-editor.org/rfc/rfc4271
+
+  # --- Seguridad de redes y detección -------------------------------------------------
+
+  - id: practice-nsm
+    titulo: "The Practice of Network Security Monitoring: Understanding Incident Detection and Response"
+    autores: [Richard Bejtlich]
+    anio: 2013
+    tipo: libro
+    categoria: seguridad-redes
+    idioma: en
+    capitulos: [9, 20]
+    nivel: intermedio
+    por_que_leerlo: >-
+      Metodología de monitoreo de red: recolectar, analizar y escalar, con herramientas libres.
+      Las herramientas cambiaron desde 2013, pero el método es el mismo que vas a aplicar con
+      Suricata y Zeek.
+    acceso: pago
+
+  - id: zero-trust-networks
+    titulo: "Zero Trust Networks: Building Secure Systems in Untrusted Networks"
+    autores: [Razi Rais, Christina Morillo, Evan Gilman, Doug Barth]
+    anio: 2024
+    tipo: libro
+    categoria: seguridad-redes
+    idioma: en
+    edicion_es: "Redes Zero Trust (O'Reilly)"
+    capitulos: [7, 10, 13]
+    nivel: intermedio
+    por_que_leerlo: >-
+      Del perímetro a la confianza por identidad de dispositivo y usuario. La 2.ª edición cubre
+      los marcos de NIST y CISA, y conecta la microsegmentación del cap. 7 con la identidad del
+      cap. 13.
+    acceso: pago
+
+  - id: wireguard-paper
+    titulo: "WireGuard: Next Generation Kernel Network Tunnel"
+    autores: [Jason A. Donenfeld]
+    anio: 2017
+    tipo: paper
+    categoria: seguridad-redes
+    idioma: en
+    capitulos: [8]
+    nivel: avanzado
+    por_que_leerlo: >-
+      El diseño de WireGuard explicado por su autor: cryptokey routing, Noise y un código mínimo.
+      Es la mejor comparación de diseño contra IPsec antes de montar ambas VPN en el lab.
+    acceso: gratuito
+    url: https://www.wireguard.com/papers/wireguard.pdf
+
+  # --- Fundamentos y diseño de seguridad -----------------------------------------------
+
+  - id: security-engineering
+    titulo: "Security Engineering: A Guide to Building Dependable Distributed Systems"
+    autores: [Ross Anderson]
+    anio: 2020
+    tipo: libro
+    categoria: fundamentos
+    idioma: en
+    capitulos: [10, 11, 12, 13, 24]
+    nivel: avanzado
+    por_que_leerlo: >-
+      La referencia más completa sobre cómo fallan los sistemas reales: protocolos, control de
+      acceso, economía y psicología. El autor publicó los capítulos de la 3.ª edición gratis en su
+      sitio.
+    acceso: gratuito
+    url: https://www.cl.cam.ac.uk/archive/rja14/book.html
+
+  - id: threat-modeling-shostack
+    titulo: "Threat Modeling: Designing for Security"
+    autores: [Adam Shostack]
+    anio: 2014
+    tipo: libro
+    categoria: fundamentos
+    idioma: en
+    capitulos: [10, 24]
+    nivel: intermedio
+    por_que_leerlo: >-
+      El libro de STRIDE, de los diagramas de flujo de datos y de las cuatro preguntas del
+      modelado de amenazas. Es la guía directa para el lab del cap. 10 y para el proyecto final.
+    acceso: pago
+
+  # --- Criptografía --------------------------------------------------------------------
+
+  - id: serious-cryptography
+    titulo: "Serious Cryptography: A Practical Introduction to Modern Encryption"
+    autores: [Jean-Philippe Aumasson]
+    anio: 2024
+    tipo: libro
+    categoria: criptografia
+    idioma: en
+    capitulos: [11]
+    nivel: intermedio
+    por_que_leerlo: >-
+      Criptografía moderna explicada para quien la va a usar, no a demostrar. Cubre hashing, AEAD,
+      Diffie-Hellman, TLS y, en la 2.ª edición, criptografía poscuántica.
+    acceso: pago
+
+  - id: bulletproof-tls
+    titulo: "Bulletproof TLS and PKI: Understanding and Deploying SSL/TLS and PKI to Secure Servers and Web Applications"
+    autores: [Ivan Ristić]
+    anio: 2022
+    tipo: libro
+    categoria: criptografia
+    idioma: en
+    capitulos: [11, 16]
+    nivel: avanzado
+    por_que_leerlo: >-
+      TLS y PKI en la práctica: cadenas de certificados, revocación, configuración segura y ataques
+      históricos (BEAST, Heartbleed). Es el complemento operativo del lab de CA propia y mTLS.
+    acceso: pago
+
+  - id: rfc-5280
+    titulo: "RFC 5280: Internet X.509 Public Key Infrastructure Certificate and CRL Profile"
+    autores: [David Cooper, Stefan Santesson, Stephen Farrell, Sharon Boeyen, Russell Housley, Tim Polk]
+    anio: 2008
+    tipo: rfc
+    categoria: criptografia
+    idioma: en
+    capitulos: [11]
+    nivel: avanzado
+    por_que_leerlo: >-
+      El perfil de certificados X.509 y CRL de internet: extensiones, validación de rutas y
+      restricciones. Explica qué mira realmente un cliente cuando valida una cadena.
+    acceso: gratuito
+    url: https://www.rfc-editor.org/rfc/rfc5280
+
+  - id: rfc-9846
+    titulo: "RFC 9846: The Transport Layer Security (TLS) Protocol Version 1.3"
+    autores: [Eric Rescorla]
+    anio: 2026
+    tipo: rfc
+    categoria: criptografia
+    idioma: en
+    capitulos: [11]
+    nivel: avanzado
+    por_que_leerlo: >-
+      La especificación vigente de TLS 1.3, que reemplaza a RFC 8446 sin cambiar el protocolo.
+      Leer el resumen del handshake antes de analizarlo en Wireshark ahorra mucha confusión.
+    acceso: gratuito
+    url: https://www.rfc-editor.org/rfc/rfc9846
+
+  # --- Identidad y acceso --------------------------------------------------------------
+
+  - id: oauth2-in-action
+    titulo: "OAuth 2 in Action"
+    autores: [Justin Richer, Antonio Sanso]
+    anio: 2017
+    tipo: libro
+    categoria: identidad
+    idioma: en
+    capitulos: [13, 17]
+    nivel: intermedio
+    por_que_leerlo: >-
+      Construís cliente, servidor de autorización y recurso para entender OAuth desde adentro, y
+      después los atacás. Es ideal antes de configurar Keycloak y antes de los ataques a JWT.
+    acceso: pago
+
+  - id: rfc-6749
+    titulo: "RFC 6749: The OAuth 2.0 Authorization Framework"
+    autores: [Dick Hardt]
+    anio: 2012
+    tipo: rfc
+    categoria: identidad
+    idioma: en
+    capitulos: [13]
+    nivel: avanzado
+    por_que_leerlo: >-
+      El marco OAuth 2.0 y sus flujos. OAuth 2.1, que consolida las buenas prácticas, todavía es
+      un borrador del IETF, así que conviene leer este RFC junto con las recomendaciones de
+      seguridad del grupo.
+    acceso: gratuito
+    url: https://www.rfc-editor.org/rfc/rfc6749
+
+  - id: oidc-core
+    titulo: "OpenID Connect Core 1.0 (incorporating errata set 2)"
+    autores: [OpenID Foundation]
+    tipo: estandar
+    categoria: identidad
+    idioma: en
+    capitulos: [13]
+    nivel: avanzado
+    por_que_leerlo: >-
+      La capa de autenticación sobre OAuth 2.0: el ID Token, sus claims y su validación. Desde 2024
+      también es el estándar ISO/IEC 26131.
+    acceso: gratuito
+    url: https://openid.net/specs/openid-connect-core-1_0.html
+
+  - id: rfc-7519
+    titulo: "RFC 7519: JSON Web Token (JWT)"
+    autores: [Michael B. Jones, John Bradley, Nat Sakimura]
+    anio: 2015
+    tipo: rfc
+    categoria: identidad
+    idioma: en
+    capitulos: [13, 17]
+    nivel: intermedio
+    por_que_leerlo: >-
+      Estructura y claims registrados de un JWT. Sus consideraciones de seguridad anticipan los
+      ataques de "alg: none" y la confusión de algoritmos del cap. 17.
+    acceso: gratuito
+    url: https://www.rfc-editor.org/rfc/rfc7519
+
+  # --- Ofensiva y aplicaciones ---------------------------------------------------------
+
+  - id: hacking-art-exploitation
+    titulo: "Hacking: The Art of Exploitation"
+    autores: [Jon Erickson]
+    anio: 2008
+    tipo: libro
+    categoria: ofensiva
+    idioma: en
+    capitulos: [3, 18]
+    nivel: avanzado
+    por_que_leerlo: >-
+      Explotación desde la base: C, memoria, desbordamientos de buffer, shellcode y sockets. Es
+      antiguo, pero sigue siendo la mejor forma de entender qué hace un exploit por dentro antes de
+      usar Metasploit.
+    acceso: pago
+
+  - id: alice-and-bob-appsec
+    titulo: "Alice and Bob Learn Application Security"
+    autores: [Tanya Janca]
+    anio: 2020
+    tipo: libro
+    categoria: ofensiva
+    idioma: en
+    capitulos: [15, 22]
+    nivel: introductorio
+    por_que_leerlo: >-
+      Seguridad de aplicaciones a lo largo del ciclo de desarrollo, explicada para quien programa.
+      Conecta la corrección de código del cap. 15 con el pipeline DevSecOps del cap. 22.
+    acceso: pago
+
+  - id: hacking-apis
+    titulo: "Hacking APIs: Breaking Web Application Programming Interfaces"
+    autores: [Corey J. Ball]
+    anio: 2022
+    tipo: libro
+    categoria: ofensiva
+    idioma: en
+    capitulos: [17]
+    nivel: intermedio
+    por_que_leerlo: >-
+      Metodología completa para atacar APIs REST y GraphQL: descubrimiento, BOLA, autenticación y
+      fuzzing, con un laboratorio propio. Es la guía práctica del cap. 17.
+    acceso: pago
+
+  - id: owasp-top10
+    titulo: "OWASP Top 10:2025"
+    autores: [OWASP Foundation]
+    anio: 2025
+    tipo: estandar
+    categoria: ofensiva
+    idioma: en
+    capitulos: [15, 16]
+    nivel: introductorio
+    por_que_leerlo: >-
+      Las diez categorías de riesgo web vigentes. En la edición 2025 se suman fallas de cadena de
+      suministro y de manejo de condiciones excepcionales. Es el índice del cap. 15.
+    acceso: gratuito
+    url: https://owasp.org/Top10/2025/
+
+  - id: owasp-api-top10
+    titulo: "OWASP API Security Top 10 (2023)"
+    autores: [OWASP Foundation]
+    anio: 2023
+    tipo: estandar
+    categoria: ofensiva
+    idioma: en
+    capitulos: [17]
+    nivel: intermedio
+    por_que_leerlo: >-
+      Los riesgos propios de las APIs, con BOLA en el primer lugar y SSRF como novedad. Cada
+      categoría trae ejemplos de ataque y de prevención.
+    acceso: gratuito
+    url: https://owasp.org/www-project-api-security/
+
+  - id: owasp-crs
+    titulo: "OWASP CRS (Core Rule Set) Documentation"
+    autores: [OWASP CRS Project]
+    tipo: sitio
+    categoria: ofensiva
+    idioma: en
+    capitulos: [16]
+    nivel: intermedio
+    por_que_leerlo: >-
+      Documentación oficial del conjunto de reglas que vas a poner delante de Juice Shop: paranoia
+      levels, anomaly scoring y cómo escribir exclusiones de falsos positivos.
+    acceso: gratuito
+    url: https://coreruleset.org/docs/
+
+  # --- Contenedores y Kubernetes -------------------------------------------------------
+
+  - id: container-security
+    titulo: "Container Security: Fundamental Technology Concepts That Protect Cloud Native Applications"
+    autores: [Liz Rice]
+    anio: 2025
+    tipo: libro
+    categoria: contenedores
+    idioma: en
+    capitulos: [12, 19]
+    nivel: intermedio
+    por_que_leerlo: >-
+      Qué es un contenedor desde el kernel: namespaces, cgroups, capabilities y seccomp. Explica
+      por qué `privileged` y montar docker.sock son tan peligrosos, que es una regla de todos los
+      labs. La 2.ª edición suma eBPF.
+    acceso: pago
+
+  # --- Defensa, monitoreo y respuesta --------------------------------------------------
+
+  - id: art-memory-forensics
+    titulo: "The Art of Memory Forensics: Detecting Malware and Threats in Windows, Linux, and Mac Memory"
+    autores: [Michael Hale Ligh, Andrew Case, Jamie Levy, AAron Walters]
+    anio: 2014
+    tipo: libro
+    categoria: defensa
+    idioma: en
+    capitulos: [21]
+    nivel: avanzado
+    por_que_leerlo: >-
+      Escrito por los creadores de Volatility: estructuras del sistema operativo en memoria y cómo
+      encontrar malware en ellas. Los comandos cambiaron con Volatility 3, pero los conceptos no.
+    acceso: pago
+
+  - id: nist-sp-800-61r3
+    titulo: "NIST SP 800-61 Rev. 3: Incident Response Recommendations and Considerations for Cybersecurity Risk Management"
+    autores: [NIST]
+    anio: 2025
+    tipo: estandar
+    categoria: defensa
+    idioma: en
+    capitulos: [21]
+    nivel: intermedio
+    por_que_leerlo: >-
+      La guía de respuesta a incidentes vigente, reorganizada alrededor de las funciones del CSF
+      2.0. Reemplaza a la Rev. 2 de 2012, que es la que todavía citan muchos cursos.
+    acceso: gratuito
+    url: https://csrc.nist.gov/pubs/sp/800/61/r3/final
+
+  - id: mitre-attack
+    titulo: "MITRE ATT&CK"
+    autores: [MITRE]
+    tipo: sitio
+    categoria: defensa
+    idioma: en
+    capitulos: [14, 20, 21, 24]
+    nivel: intermedio
+    por_que_leerlo: >-
+      La base de conocimiento de tácticas y técnicas de atacantes reales. Es el idioma común para
+      mapear lo que atacás en el Módulo 4 con lo que detectás en el cap. 20.
+    acceso: gratuito
+    url: https://attack.mitre.org/
+
+  # --- DevSecOps y cadena de suministro ------------------------------------------------
+
+  - id: slsa
+    titulo: "SLSA: Supply-chain Levels for Software Artifacts, v1.2"
+    autores: [OpenSSF]
+    anio: 2025
+    tipo: estandar
+    categoria: devsecops
+    idioma: en
+    capitulos: [22]
+    nivel: intermedio
+    por_que_leerlo: >-
+      Niveles de garantía para la procedencia de artefactos de build; la v1.2 suma el Source
+      Track. Da el marco para lo que hacés con Syft y cosign en el cap. 22.
+    acceso: gratuito
+    url: https://slsa.dev/spec/v1.2/
+
+  # --- Gobierno, riesgo y cumplimiento -------------------------------------------------
+
+  - id: nist-csf-2
+    titulo: "The NIST Cybersecurity Framework (CSF) 2.0"
+    autores: [NIST]
+    anio: 2024
+    tipo: estandar
+    categoria: gobierno
+    idioma: en
+    capitulos: [10, 23, 24]
+    nivel: introductorio
+    por_que_leerlo: >-
+      Las seis funciones (con Govern como novedad) para organizar un programa de seguridad. Es el
+      lenguaje con el que se habla de riesgo con el negocio en el cap. 23.
+    acceso: gratuito
+    url: https://csrc.nist.gov/pubs/cswp/29/the-nist-cybersecurity-framework-csf-20/final
+
+  - id: cis-controls
+    titulo: "CIS Critical Security Controls v8.1"
+    autores: [Center for Internet Security]
+    anio: 2024
+    tipo: estandar
+    categoria: gobierno
+    idioma: en
+    capitulos: [12, 23]
+    nivel: introductorio
+    por_que_leerlo: >-
+      Dieciocho controles priorizados en grupos de implementación. Es la base del gap analysis del
+      cap. 23 y una buena lista de verificación para el hardening del cap. 12.
+    acceso: gratuito
+    url: https://www.cisecurity.org/controls/v8-1

@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% from "_macros.html" import toc %}
+{% block titulo %}{{ a.relativa }}{% endblock %}
+{% block contenido %}
+<p class="migas"><code>{{ a.relativa }}</code></p>
+{% if doc %}
+  <div class="con-toc">{{ toc(doc) }}<article class="prosa">{{ doc.html|safe }}</article></div>
+{% else %}
+  <div class="fuente-completa">{{ codigo }}</div>
+{% endif %}
+{% endblock %}

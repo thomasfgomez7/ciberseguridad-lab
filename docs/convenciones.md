@@ -69,3 +69,14 @@ Rangos que no se usan:
 ## Destrucción
 
 Todo lab se elimina por completo con `docker compose down -v`, sin dejar contenedores, redes ni volúmenes. `make clean` agrega `--rmi local`, que borra también las imágenes construidas por el lab. Para que funcione, los servicios con `build:` no declaran `image:`.
+
+## Apuntes de teoría
+
+La web (`make ui`) arma la cheat sheet de cada capítulo a partir de `teoria/cap-XX-nombre.md`, así que:
+
+- los comandos para la cheat sheet van en una sección `## Cheat sheet` (también se reconoce `## Comandos clave`), que termina en el siguiente encabezado `##`;
+- dentro de esa sección, los comandos van en bloques de código con lenguaje (`bash`, `yaml`, `python`, etc.) y un comentario corto por línea, para que el filtro por línea de la web sea útil;
+- usá `##` y `###` para las secciones: son las que aparecen en el índice lateral;
+- los diagramas van en bloques ` ```mermaid `, que la web dibuja sin conexión.
+
+La página general de cheat sheets solo muestra los capítulos aprobados en `progreso.yaml`.

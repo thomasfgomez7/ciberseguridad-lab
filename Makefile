@@ -6,17 +6,25 @@ SHELL := /bin/bash
 
 TOOLBOX := mentor/toolbox:1.0
 
+# Interfaz web y scripts de datos: corren con el Python del entorno virtual ui/.venv.
+VENV := ui/.venv
+PY := $(VENV)/bin/python
+# Marca de instalación: no se usa $(PY) como objetivo porque es un enlace al Python del
+# sistema, y actualizar su fecha tocaría ese archivo.
+VENV_OK := $(VENV)/.instalado
+PUERTO ?= 8080
+
 # Acepta CAP=7 y CAP=07
 CAP2 := $(shell printf '%s' '$(CAP)' | sed -E 's/^([0-9])$$/0\1/')
 LAB = $(wildcard labs/cap-$(CAP2)-*)
 COMPOSE = docker compose -f $(LAB)/docker-compose.yml
 
-.PHONY: help toolbox nuevo check up down verify logs shell clean clean-all _lab
+.PHONY: help toolbox nuevo check up down verify logs shell clean clean-all ui validar progreso-md test-ui _lab
 
 help: ## Muestra esta ayuda
 	@echo "Uso: make <objetivo> CAP=XX"
 	@echo
-	@awk -F ':.*## ' '/^[a-z-]+:.*## / { printf "  %-10s %s\n", $$1, $$2 }' $(MAKEFILE_LIST)
+	@awk -F ':.*## ' '/^[a-z-]+:.*## / { printf "  %-12s %s\n", $$1, $$2 }' $(MAKEFILE_LIST)
 
 toolbox: ## Construye la imagen de herramientas de red
 	docker build --platform linux/arm64 -t $(TOOLBOX) toolbox
@@ -33,8 +41,8 @@ up: _lab ## Levanta el lab
 down: _lab ## Detiene el lab y conserva los volúmenes
 	$(COMPOSE) --profile '*' down
 
-verify: _lab ## Comprueba si el lab quedó bien
-	@$(LAB)/verify.sh
+verify: _lab ## Comprueba si el lab quedó bien y guarda el resultado en evidencias/
+	@python3 -I scripts/guardar-verify.py $(LAB)
 
 logs: _lab ## Muestra los logs del lab
 	$(COMPOSE) logs --tail=200
@@ -48,6 +56,25 @@ clean: _lab ## Destruye el lab, incluidos los volúmenes
 
 clean-all: ## Destruye los recursos de todos los labs (pide confirmación)
 	@./scripts/limpiar-todo.sh
+
+ui: $(VENV_OK) ## Levanta la web local en http://127.0.0.1:8080 (otro puerto: PUERTO=...)
+	@[[ '$(PUERTO)' =~ ^[0-9]+$$ ]] && [ '$(PUERTO)' -ge 1024 ] && [ '$(PUERTO)' -le 65535 ] || { echo "❌ PUERTO debe ser un número entre 1024 y 65535"; exit 2; }
+	@echo "Web del mentor en http://127.0.0.1:$(PUERTO) (Ctrl+C para detenerla)"
+	@$(PY) -m uvicorn app.main:app --app-dir ui --host 127.0.0.1 --port '$(PUERTO)' --no-server-header --no-proxy-headers
+
+validar: $(VENV_OK) ## Valida progreso.yaml y docs/bibliografia.yaml contra el esquema
+	@$(PY) scripts/validar-progreso.py
+
+progreso-md: $(VENV_OK) ## Regenera PROGRESO.md desde progreso.yaml
+	@$(PY) scripts/generar-progreso-md.py
+
+test-ui: $(VENV_OK) ## Corre los tests de la web
+	@$(PY) -m pytest ui/tests -q
+
+$(VENV_OK): ui/requirements.txt ui/requirements.lock
+	@test -x $(PY) || { echo "Creando el entorno virtual en $(VENV)..."; python3 -m venv $(VENV); }
+	@$(PY) -m pip install -q -r ui/requirements.txt -c ui/requirements.lock
+	@touch $@
 
 # Valida CAP antes de los objetivos que trabajan sobre un lab
 _lab:

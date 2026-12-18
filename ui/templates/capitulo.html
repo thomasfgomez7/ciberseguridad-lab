@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% from "_macros.html" import estado_cap %}
+{% block titulo %}Cap. {{ num }}{% endblock %}
+{% block contenido %}
+<p class="migas"><a href="/programa">Programa</a> › Módulo {{ cap.modulo }}</p>
+<h1>Cap. {{ num }}. {{ cap.titulo }} {{ estado_cap(ecap.estado) }}</h1>
+<div id="panel">
+  {% include "_seccion.html" %}
+</div>
+{% endblock %}
