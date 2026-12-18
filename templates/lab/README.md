@@ -31,6 +31,8 @@ TODO
 
 Guardá las capturas y salidas en `evidencias/`. Los `.pcap` se versionan solo si pesan menos de 5 MB.
 
+`make verify CAP=__CAP__` guarda el último resultado en `evidencias/verify-ultimo.json` (no se versiona): la web lo muestra en la página del lab.
+
 ## Desafío
 
 Cuando termines, seguí con [desafio.md](desafio.md).

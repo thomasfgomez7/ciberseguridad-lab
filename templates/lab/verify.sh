@@ -1,6 +1,9 @@
 #!/usr/bin/env bash
 # Verificación del lab cap-__CAP__-__NOMBRE__.
 # Sale con 0 si todo está bien. Dice QUÉ falló, nunca CÓMO se arregla.
+# `make verify` guarda el resultado en evidencias/verify-ultimo.json para la web. Para eso,
+# cada check imprime una línea que empieza con "✅ " o "❌ " (el síntoma, después de " — "),
+# y el resumen final va después de una línea vacía.
 set -uo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")" || exit 2
 
