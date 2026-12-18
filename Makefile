@@ -19,7 +19,7 @@ CAP2 := $(shell printf '%s' '$(CAP)' | sed -E 's/^([0-9])$$/0\1/')
 LAB = $(wildcard labs/cap-$(CAP2)-*)
 COMPOSE = docker compose -f $(LAB)/docker-compose.yml
 
-.PHONY: help toolbox nuevo check up down verify logs shell clean clean-all ui validar progreso-md test-ui _lab
+.PHONY: help toolbox nuevo check up down verify logs shell clean clean-all ui validar progreso-init progreso-md test-ui _lab
 
 help: ## Muestra esta ayuda
 	@echo "Uso: make <objetivo> CAP=XX"
@@ -61,6 +61,10 @@ ui: $(VENV_OK) ## Levanta la web local en http://127.0.0.1:8080 (otro puerto: PU
 	@[[ '$(PUERTO)' =~ ^[0-9]+$$ ]] && [ '$(PUERTO)' -ge 1024 ] && [ '$(PUERTO)' -le 65535 ] || { echo "❌ PUERTO debe ser un número entre 1024 y 65535"; exit 2; }
 	@echo "Web del mentor en http://127.0.0.1:$(PUERTO) (Ctrl+C para detenerla)"
 	@$(PY) -m uvicorn app.main:app --app-dir ui --host 127.0.0.1 --port '$(PUERTO)' --no-server-header --no-proxy-headers
+
+progreso-init: ## Crea progreso.yaml desde la plantilla (solo si no existe; no se versiona)
+	@if [ -e progreso.yaml ]; then echo "progreso.yaml ya existe: no se toca"; \
+	else cp templates/progreso.yaml progreso.yaml && echo "✅ progreso.yaml creado desde templates/progreso.yaml"; fi
 
 validar: $(VENV_OK) ## Valida progreso.yaml y docs/bibliografia.yaml contra el esquema
 	@$(PY) scripts/validar-progreso.py

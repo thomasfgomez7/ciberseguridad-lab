@@ -47,7 +47,8 @@ COMENTARIO = "# Comentario que la escritura tiene que conservar\n"
 
 def _progreso(destino: Path) -> None:
     y = YAML()
-    datos = y.load((REPO_REAL / "progreso.yaml").read_text(encoding="utf-8"))
+    # La plantilla versionada, no el progreso real: ese no está en el repo (es personal).
+    datos = y.load((REPO_REAL / "templates" / "progreso.yaml").read_text(encoding="utf-8"))
     datos["lecturas"] = []
     caps = datos["capitulos"]
     caps[1] = {"estado": "pendiente", "solucion_desbloqueada": True}

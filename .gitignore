@@ -51,6 +51,15 @@ labs/**/evidencias/verify-ultimo.json
 .progreso.lock
 .progreso.*.tmp
 
+# --- Progreso personal del alumno -------------------------------------------
+# El repo es público: las respuestas, las correcciones y la vista del progreso
+# quedan solo en local. Se conserva .gitkeep para que la carpeta exista al clonar.
+# Al clonar, `make progreso-init` crea progreso.yaml desde templates/progreso.yaml.
+/progreso.yaml
+/PROGRESO.md
+evaluaciones/*
+!evaluaciones/.gitkeep
+
 # --- Claude Code: ajustes personales ----------------------------------------
 .claude/settings.local.json
 CLAUDE.local.md

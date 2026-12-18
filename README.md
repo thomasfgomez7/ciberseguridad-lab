@@ -5,7 +5,7 @@ Repositorio de estudio guiado por un mentor (Claude Code) que cubre 6 módulos y
 - Programa completo y avance: [docs/programa.md](docs/programa.md)
 - Convenciones de redes, nombres y labs: [docs/convenciones.md](docs/convenciones.md)
 - Reglas del mentor: [CLAUDE.md](CLAUDE.md)
-- Progreso: [progreso.yaml](progreso.yaml) (fuente de verdad, esquema en [docs/esquema-progreso.md](docs/esquema-progreso.md)) y su vista [PROGRESO.md](PROGRESO.md)
+- Progreso: `progreso.yaml` (fuente de verdad, esquema en [docs/esquema-progreso.md](docs/esquema-progreso.md)) y su vista `PROGRESO.md`. Son personales y no se versionan, igual que `evaluaciones/`: al clonar, `make progreso-init` los crea desde [templates/progreso.yaml](templates/progreso.yaml)
 - Bibliografía complementaria: [docs/bibliografia.yaml](docs/bibliografia.yaml)
 - Web local del mentor: [ui/README.md](ui/README.md)
 
@@ -25,7 +25,8 @@ La memoria de Docker se cambia en **Docker Desktop → Settings → Resources �
 
 1. Abrí Docker Desktop.
 2. Construí la imagen de herramientas (una sola vez): `make toolbox`
-3. Abrí Claude Code en esta carpeta y escribí: **Empecemos**
+3. Creá tu archivo de progreso (una sola vez): `make progreso-init`
+4. Abrí Claude Code en esta carpeta y escribí: **Empecemos**
 
 ## Web local
 
@@ -55,6 +56,7 @@ Abrí http://127.0.0.1:8080 (otro puerto: `make ui PUERTO=8090`). La primera vez
 | `make clean CAP=07` | Destruye el lab, incluidos los volúmenes |
 | `make clean-all` | Destruye los recursos de todos los labs (pide confirmación) |
 | `make ui` | Levanta la web local en http://127.0.0.1:8080 |
+| `make progreso-init` | Crea `progreso.yaml` desde la plantilla, si no existe |
 | `make validar` | Valida `progreso.yaml` y la bibliografía contra el esquema |
 | `make progreso-md` | Regenera `PROGRESO.md` desde `progreso.yaml` |
 | `make test-ui` | Corre los tests de la web |

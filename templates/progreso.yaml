@@ -1,0 +1,33 @@
+# Plantilla del progreso inicial. `make progreso-init` la copia a la raíz como progreso.yaml
+# (solo si no existe). El progreso real no se versiona: el repo es público.
+# Esquema: docs/esquema-progreso.md
+# Después de editarlo: `make validar` y `make progreso-md` (regenera PROGRESO.md).
+# Los capítulos que no figuran en `capitulos` están pendientes.
+version: 1
+
+actual:
+  capitulo: 0
+  fase: entorno
+  detalle: Verificar el entorno de laboratorio.
+
+capitulos:
+  0:
+    estado: en_curso
+    fases_completadas: []
+    evaluaciones: []
+
+conceptos_debiles: []
+
+temas_consultados: []
+
+lecturas: []
+
+proximos_pasos:
+  - Verificar el entorno (Docker, Compose, Wireshark, git y editor) y empezar el capítulo 0.
+
+entorno:
+  componentes: []
+
+repositorio: []
+
+sesiones: []

@@ -2,7 +2,10 @@
 
 `progreso.yaml` es la **fuente de verdad** del progreso. `PROGRESO.md` es una vista legible que se genera desde él y no se edita a mano.
 
+Los dos son personales y no se versionan (están en `.gitignore`, igual que `evaluaciones/`). En un clon nuevo, `make progreso-init` crea `progreso.yaml` desde [`templates/progreso.yaml`](../templates/progreso.yaml), que también usan los tests de la web.
+
 ```bash
+make progreso-init # crea progreso.yaml desde la plantilla (solo si no existe)
 make validar       # valida progreso.yaml y docs/bibliografia.yaml
 make progreso-md   # regenera PROGRESO.md
 ```
