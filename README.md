@@ -5,7 +5,9 @@ Repositorio de estudio guiado por un mentor (Claude Code) que cubre 6 módulos y
 - Programa completo y avance: [docs/programa.md](docs/programa.md)
 - Convenciones de redes, nombres y labs: [docs/convenciones.md](docs/convenciones.md)
 - Reglas del mentor: [CLAUDE.md](CLAUDE.md)
-- Progreso: [PROGRESO.md](PROGRESO.md)
+- Progreso: [progreso.yaml](progreso.yaml) (fuente de verdad, esquema en [docs/esquema-progreso.md](docs/esquema-progreso.md)) y su vista [PROGRESO.md](PROGRESO.md)
+- Bibliografía complementaria: [docs/bibliografia.yaml](docs/bibliografia.yaml)
+- Web local del mentor: [ui/README.md](ui/README.md)
 
 ## Requisitos
 
@@ -25,6 +27,16 @@ La memoria de Docker se cambia en **Docker Desktop → Settings → Resources �
 2. Construí la imagen de herramientas (una sola vez): `make toolbox`
 3. Abrí Claude Code en esta carpeta y escribí: **Empecemos**
 
+## Web local
+
+Para ver el progreso y el material del curso en el navegador:
+
+```bash
+make ui
+```
+
+Abrí http://127.0.0.1:8080 (otro puerto: `make ui PUERTO=8090`). La primera vez crea el entorno virtual `ui/.venv` con las dependencias fijadas. La web solo escucha en `127.0.0.1`, funciona sin internet y es de solo lectura, salvo el estado y las notas de lectura de la bibliografía. Nunca muestra una solución que el mentor no haya desbloqueado. Detalles en [ui/README.md](ui/README.md).
+
 ## Comandos de `make`
 
 `CAP` es el número de capítulo, con o sin cero adelante (`CAP=7` o `CAP=07`).
@@ -36,12 +48,16 @@ La memoria de Docker se cambia en **Docker Desktop → Settings → Resources �
 | `make nuevo CAP=07 NOMBRE=firewalls` | Crea un lab desde la plantilla |
 | `make check CAP=07` | Chequeos estáticos de seguridad del lab |
 | `make up CAP=07` | Levanta el lab |
-| `make verify CAP=07` | Comprueba si el lab quedó bien |
+| `make verify CAP=07` | Comprueba si el lab quedó bien y guarda el resultado en `evidencias/verify-ultimo.json` |
 | `make logs CAP=07` | Muestra los logs |
 | `make shell CAP=07 SERVICE=cliente` | Abre una shell en un servicio |
 | `make down CAP=07` | Detiene el lab y conserva los volúmenes |
 | `make clean CAP=07` | Destruye el lab, incluidos los volúmenes |
 | `make clean-all` | Destruye los recursos de todos los labs (pide confirmación) |
+| `make ui` | Levanta la web local en http://127.0.0.1:8080 |
+| `make validar` | Valida `progreso.yaml` y la bibliografía contra el esquema |
+| `make progreso-md` | Regenera `PROGRESO.md` desde `progreso.yaml` |
+| `make test-ui` | Corre los tests de la web |
 
 ## Comandos del alumno (en Claude Code)
 
@@ -57,6 +73,7 @@ La memoria de Docker se cambia en **Docker Desktop → Settings → Resources �
 | `/repaso` | Repaso espaciado de conceptos débiles |
 | `/entrevista` | Simulacro de entrevista técnica |
 | `/profundizar [tema]` | Material avanzado y lecturas de referencia |
+| `/lecturas [capítulo o tema]` | Lecturas recomendadas, estado de lectura y notas |
 
 ## Uso responsable
 
