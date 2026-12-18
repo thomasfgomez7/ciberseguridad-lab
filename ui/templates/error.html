@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block titulo %}{{ titulo }}{% endblock %}
+{% block contenido %}
+<section class="error">
+  <h1>{{ titulo }}</h1>
+  <pre class="detalle">{{ detalle }}</pre>
+  {% if ayuda %}<p>{{ md(ayuda) }}</p>{% endif %}
+  <p><a href="/">Volver al inicio</a></p>
+</section>
+{% endblock %}

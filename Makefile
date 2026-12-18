@@ -60,7 +60,7 @@ clean-all: ## Destruye los recursos de todos los labs (pide confirmación)
 ui: $(VENV_OK) ## Levanta la web local en http://127.0.0.1:8080 (otro puerto: PUERTO=...)
 	@[[ '$(PUERTO)' =~ ^[0-9]+$$ ]] && [ '$(PUERTO)' -ge 1024 ] && [ '$(PUERTO)' -le 65535 ] || { echo "❌ PUERTO debe ser un número entre 1024 y 65535"; exit 2; }
 	@echo "Web del mentor en http://127.0.0.1:$(PUERTO) (Ctrl+C para detenerla)"
-	@$(PY) -m uvicorn app.main:app --app-dir ui --host 127.0.0.1 --port '$(PUERTO)' --no-server-header
+	@$(PY) -m uvicorn app.main:app --app-dir ui --host 127.0.0.1 --port '$(PUERTO)' --no-server-header --no-proxy-headers
 
 validar: $(VENV_OK) ## Valida progreso.yaml y docs/bibliografia.yaml contra el esquema
 	@$(PY) scripts/validar-progreso.py

@@ -1,0 +1,4 @@
+<p class="meta" aria-live="polite">{{ obras|length }} obra(s)</p>
+<div class="obras">
+  {% for o, l in obras %}{% include "_obra.html" %}{% else %}<p class="vacio">No hay obras con esos filtros.</p>{% endfor %}
+</div>

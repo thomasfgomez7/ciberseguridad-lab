@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% from "_macros.html" import nota_eval %}
+{% block titulo %}Evaluaciones{% endblock %}
+{% block contenido %}
+<h1>Evaluaciones</h1>
+<form class="filtros" method="get" action="/evaluaciones">
+  <label>Capítulo
+    <select name="capitulo" class="auto-enviar">
+      <option value="">Todos</option>
+      {% for n, c in caps.items() %}<option value="{{ n }}"{% if filtro == n %} selected{% endif %}>Cap. {{ n }}. {{ c.titulo }}</option>{% endfor %}
+    </select>
+  </label>
+  <noscript><button type="submit">Filtrar</button></noscript>
+</form>
+{% if grafico %}<section class="tarjeta ancha">{{ grafico }}</section>{% endif %}
+<h2>Historial</h2>
+{% if intentos %}
+<div class="tabla-desplazable">
+<table>
+  <thead><tr><th>Fecha</th><th>Capítulo</th><th>Tipo</th><th>Nota</th><th>Preguntas falladas</th><th>Archivo</th></tr></thead>
+  <tbody>
+  {% for n, e in intentos %}
+    <tr>
+      <td>{{ e.fecha }}</td>
+      <td><a href="/capitulo/{{ n }}?seccion=evaluaciones">Cap. {{ n }}</a></td>
+      <td>{{ TIPOS_EVAL[e.tipo] }}</td>
+      <td>{{ nota_eval(e) }}</td>
+      <td>{% if e.preguntas_falladas %}<ul class="compacta">{% for q in e.preguntas_falladas %}<li>{{ q }}</li>{% endfor %}</ul>{% else %}—{% endif %}</td>
+      <td>{% if e.archivo %}<a href="/archivo/{{ e.archivo }}">ver</a>{% else %}—{% endif %}</td>
+    </tr>
+    {% if e.notas %}<tr class="sub"><td></td><td colspan="5" class="meta">{{ e.notas }}</td></tr>{% endif %}
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% else %}<p class="vacio">Sin evaluaciones registradas{% if filtro is not none %} para este capítulo{% endif %}.</p>{% endif %}
+<h2>Archivos en <code>evaluaciones/</code></h2>
+{% if archivos %}<ul class="lista">{% for a in archivos %}<li><a href="/archivo/{{ a.relativa }}">{{ a.relativa }}</a></li>{% endfor %}</ul>
+{% else %}<p class="vacio">No hay archivos.</p>{% endif %}
+{% endblock %}

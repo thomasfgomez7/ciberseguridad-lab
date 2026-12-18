@@ -8,6 +8,7 @@ from __future__ import annotations
 import fcntl
 import io
 import os
+import stat
 import re
 import tempfile
 import threading
@@ -71,6 +72,15 @@ def bibliografia() -> Bibliografia:
 _escritura = threading.Lock()
 
 
+def _fsync_directorio(carpeta: Path) -> None:
+    """Persiste el rename en disco (sin esto, un corte de luz puede deshacerlo)."""
+    fd = os.open(carpeta, os.O_RDONLY)
+    try:
+        os.fsync(fd)
+    finally:
+        os.close(fd)
+
+
 def guardar_lectura(id_obra: str, estado: str, notas: str, hoy: date | None = None) -> None:
     """Actualiza (o agrega) una entrada de `lecturas` en progreso.yaml.
 
@@ -111,15 +121,24 @@ def guardar_lectura(id_obra: str, estado: str, notas: str, hoy: date | None = No
                 raise ErrorDatos(f"El cambio dejaría progreso.yaml inválido:\n{e}") from None
             buf = io.StringIO()
             y.dump(datos, buf)
+            # Se valida lo que se va a escribir, releído, no solo el objeto en memoria.
+            try:
+                releido = Progreso.model_validate(YAML(typ="safe").load(buf.getvalue()))
+            except Exception as e:  # noqa: BLE001 - cualquier fallo aborta sin escribir
+                raise ErrorDatos(f"El YAML generado no se pudo releer: {e}") from None
+            if releido.lectura(id_obra) is None or releido.lectura(id_obra).notas != notas:
+                raise ErrorDatos("Las notas no sobreviven a la serialización a YAML")
             if ruta.stat().st_mtime_ns != antes:
                 continue
             fd, tmp = tempfile.mkstemp(dir=ruta.parent, prefix=".progreso.", suffix=".tmp")
             try:
+                os.chmod(tmp, stat.S_IMODE(ruta.stat().st_mode))  # mkstemp crea con 0600
                 with os.fdopen(fd, "w", encoding="utf-8") as f:
                     f.write(buf.getvalue())
                     f.flush()
                     os.fsync(f.fileno())
                 os.replace(tmp, ruta)
+                _fsync_directorio(ruta.parent)
             except BaseException:
                 Path(tmp).unlink(missing_ok=True)
                 raise

@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% from "_macros.html" import estado_lab %}
+{% block titulo %}Laboratorios{% endblock %}
+{% block contenido %}
+<h1>Laboratorios</h1>
+<p class="intro">Estado de cada lab según los archivos del repo, el último <code>make verify</code> y Docker (consulta de solo lectura).</p>
+{% if not docker.disponible %}<p class="aviso">Docker: {{ docker.error }} El estado "en ejecución" no se puede comprobar.</p>{% endif %}
+<div class="tabla-desplazable">
+<table class="labs">
+  <thead><tr><th>Capítulo</th><th>Lab</th><th>Estado</th><th>Última verificación</th><th>Contenedores</th><th>Memoria máx.</th><th>Comando</th></tr></thead>
+  <tbody>
+  {% for cap, lab, e in labs %}
+    <tr>
+      <td><a href="/capitulo/{{ cap.numero }}?seccion=lab">Cap. {{ cap.numero }}</a></td>
+      <td>{% if lab.existe %}<code>{{ lab.nombre }}</code>{% else %}<span class="meta">{{ cap.titulo }}</span>{% endif %}</td>
+      <td>{{ estado_lab(lab.estado) }}</td>
+      <td>{% if lab.verify %}{{ "✅" if lab.verify.codigo_salida == 0 else "❌" }} <span class="meta">{{ lab.verify.fecha[:16]|replace("T", " ") }}</span>{% else %}—{% endif %}</td>
+      <td>{% if lab.contenedores %}{{ lab.contenedores|selectattr("estado", "equalto", "running")|list|length }}/{{ lab.contenedores|length }} corriendo{% else %}—{% endif %}</td>
+      <td>{{ (lab.memoria_mb ~ " MB") if lab.memoria_mb else "—" }}</td>
+      <td>{% if lab.existe %}<code>{{ lab.comando_up }}</code>{% else %}—{% endif %}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% if otros %}
+<h2>Otros proyectos de compose con nombre de lab</h2>
+<ul class="lista">{% for nombre, cs in otros.items() %}<li><code>{{ nombre }}</code>: {{ cs|length }} contenedor(es)</li>{% endfor %}</ul>
+{% endif %}
+<p class="nota">La memoria máxima es la suma de los <code>mem_limit</code> del compose. El consumo real suele ser menor: miralo con <code>docker stats</code>.</p>
+{% endblock %}

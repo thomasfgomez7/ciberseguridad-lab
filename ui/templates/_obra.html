@@ -1,0 +1,30 @@
+{% set est = l.estado if l else "pendiente" %}
+<article class="obra est-{{ est }}" id="obra-{{ o.id }}">
+  <header>
+    <h2 class="obra-titulo">{% if o.url %}<a href="{{ o.url }}" rel="noopener noreferrer" target="_blank">{{ o.titulo }}</a>{% else %}{{ o.titulo }}{% endif %}</h2>
+    <p class="meta">{{ o.autores|join(", ") or "—" }}{% if o.anio %} · {{ o.anio }}{% endif %} · {{ TIPOS_OBRA[o.tipo] }} · {{ o.nivel }} · {{ o.acceso }}</p>
+  </header>
+  <p class="etiquetas">
+    <span class="etiqueta">{{ CATEGORIAS[o.categoria] }}</span>
+    {% for c in o.capitulos %}<a class="etiqueta cap" href="/capitulo/{{ c }}?seccion=bibliografia">Cap. {{ c }}</a>{% endfor %}
+    {% if o.edicion_es %}<span class="etiqueta es">En español: {{ o.edicion_es }}</span>{% endif %}
+  </p>
+  <p>{{ o.por_que_leerlo }}</p>
+  <form class="lectura" method="post" action="/bibliografia/{{ o.id }}"
+        hx-post="/bibliografia/{{ o.id }}" hx-target="#obra-{{ o.id }}" hx-swap="outerHTML">
+    <input type="hidden" name="{{ CAMPO_CSRF }}" value="{{ csrf }}">
+    <fieldset class="estados">
+      <legend>Estado</legend>
+      {% for k, v in ESTADOS_LECTURA.items() %}
+        <label><input type="radio" name="estado" value="{{ k }}"{% if est == k %} checked{% endif %}> {{ v }}</label>
+      {% endfor %}
+    </fieldset>
+    <label class="notas">Notas
+      <textarea name="notas" rows="2" maxlength="{{ NOTAS_MAX }}" placeholder="Qué te llevás de esta lectura">{{ l.notas if l else "" }}</textarea>
+    </label>
+    <button type="submit">Guardar</button>
+    {% if guardado %}<span class="ok-guardado" role="status">Guardado ✓{% if l and l.actualizado %} ({{ l.actualizado }}){% endif %}</span>
+    {% elif l and l.actualizado %}<span class="meta">Actualizado: {{ l.actualizado }}</span>{% endif %}
+    <span class="error-form" role="alert"></span>
+  </form>
+</article>

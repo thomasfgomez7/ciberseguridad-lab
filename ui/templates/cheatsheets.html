@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block titulo %}Cheat sheets{% endblock %}
+{% block contenido %}
+<h1>Cheat sheets</h1>
+<p class="intro">Comandos clave de los capítulos aprobados, en una sola página. Salen de la sección "Cheat sheet" de cada <code>teoria/cap-XX-*.md</code>.</p>
+<form class="filtros" method="get" action="/cheatsheets" role="search"
+      hx-get="/cheatsheets" hx-target="#cheats" hx-push-url="true" hx-trigger="input from:#filtro-cheat delay:250ms, submit">
+  <label>Filtrar líneas <input id="filtro-cheat" type="search" name="q" value="{{ q }}" placeholder="nft, tcpdump, ip route…" autofocus></label>
+  <noscript><button type="submit">Filtrar</button></noscript>
+</form>
+<div id="cheats">{% include "_cheats.html" %}</div>
+{% endblock %}

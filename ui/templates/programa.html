@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% from "_macros.html" import barra, estado_cap, estado_lab %}
+{% block titulo %}Programa{% endblock %}
+{% block contenido %}
+<h1>Programa</h1>
+<p class="intro">6 módulos y 24 capítulos, más el de preparación. Cada capítulo se aprueba con 80 % o más en la evaluación teórica, el lab verificado y el desafío resuelto.</p>
+{% for m in modulos %}
+<section class="modulo">
+  <header class="modulo-cab">
+    <h2>Módulo {{ m.modulo.numero }} — {{ m.modulo.titulo }}</h2>
+    <span class="mod-cuenta">{{ m.aprobados }}/{{ m.total }}</span>
+  </header>
+  {{ barra(m.aprobados, m.total, "Módulo " ~ m.modulo.numero) }}
+  <ol class="capitulos">
+    {% for c, e in m.filas %}
+      <li class="{{ 'es-actual' if c.numero == p.actual.capitulo }}">
+        <a class="cap-titulo" href="/capitulo/{{ c.numero }}">Cap. {{ c.numero }}. {{ c.titulo }}</a>
+        <span class="cap-estado">
+          {{ estado_cap(e.estado) }}
+          {% if e.fast_track %}<span class="etiqueta e-fast">Fast-track</span>{% endif %}
+          {% if c.numero != 0 %}{{ estado_lab(labs[c.numero].estado) }}{% endif %}
+          {% if c.numero == p.actual.capitulo %}<span class="etiqueta e-aqui">Estás acá · {{ NOMBRES_FASE[p.actual.fase] }}</span>{% endif %}
+        </span>
+        <p class="cap-objetivos">{{ md(c.objetivos) }}</p>
+      </li>
+    {% endfor %}
+  </ol>
+</section>
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block titulo %}Temas consultados{% endblock %}
+{% block contenido %}
+<h1>Temas consultados</h1>
+<p class="intro">Preguntas fuera del programa que le hiciste al mentor. Las registra en <code>progreso.yaml</code>.</p>
+{% if temas %}
+<table>
+  <thead><tr><th>Fecha</th><th>Tema</th><th>Capítulo relacionado</th><th>Notas</th></tr></thead>
+  <tbody>
+  {% for t in temas %}
+    <tr><td>{{ t.fecha }}</td><td>{{ t.tema }}</td>
+      <td>{% if t.capitulo_relacionado is not none %}<a href="/capitulo/{{ t.capitulo_relacionado }}">Cap. {{ t.capitulo_relacionado }}{% if caps.get(t.capitulo_relacionado) %}. {{ caps[t.capitulo_relacionado].titulo }}{% endif %}</a>{% else %}—{% endif %}</td>
+      <td>{{ md(t.notas) if t.notas else "—" }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}<p class="vacio">Todavía no hay temas consultados.</p>{% endif %}
+{% endblock %}

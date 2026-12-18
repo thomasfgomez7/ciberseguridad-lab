@@ -1,0 +1,36 @@
+{% macro barra(valor, total, etiqueta="") -%}
+  {%- set pct = (100 * valor / total) | round(0) | int if total else 0 -%}
+  <div class="progreso" role="progressbar" aria-valuemin="0" aria-valuemax="{{ total }}" aria-valuenow="{{ valor }}"{% if etiqueta %} aria-label="{{ etiqueta }}"{% endif %}>
+    <div class="progreso-relleno ancho-{{ (pct // 5) * 5 }}"></div>
+  </div>
+{%- endmacro %}
+
+{% macro estado_cap(estado) -%}
+  <span class="etiqueta e-{{ estado }}">{{ ESTADOS_CAP[estado] }}</span>
+{%- endmacro %}
+
+{% macro estado_lab(estado) -%}
+  <span class="etiqueta l-{{ estado }}">{{ ESTADOS_LAB[estado] }}</span>
+{%- endmacro %}
+
+{% macro toc(doc) -%}
+  {% if doc and doc.toc|length > 2 %}
+  <aside class="toc" aria-label="Contenido de la página">
+    <p class="toc-titulo">En esta página</p>
+    <ol>
+      {% for nivel, id, texto in doc.toc %}
+        <li class="toc-n{{ nivel }}"><a href="#{{ id }}">{{ texto }}</a></li>
+      {% endfor %}
+    </ol>
+  </aside>
+  {% endif %}
+{%- endmacro %}
+
+{% macro nota_eval(e) -%}
+  {% if e.estado == "en_curso" %}<span class="etiqueta e-en_curso">En curso</span>
+  {% else %}
+    <strong>{{ "%g"|format(e.puntaje) }}/{{ "%g"|format(e.total) }}</strong> ({{ "%g"|format(e.porcentaje) }} %)
+    {% if e.aprobada == true %}<span class="etiqueta e-aprobado">Aprobada</span>
+    {% elif e.aprobada == false %}<span class="etiqueta e-fallo">No aprobada</span>{% endif %}
+  {% endif %}
+{%- endmacro %}

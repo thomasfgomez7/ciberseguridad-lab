@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% from "_macros.html" import barra, estado_cap %}
+{% block titulo %}Inicio{% endblock %}
+{% block contenido %}
+<section class="hero">
+  <p class="antetitulo">Dónde estás</p>
+  <h1>Cap. {{ p.actual.capitulo }}. {{ actual.titulo if actual else "" }}</h1>
+  <p class="fase">Fase: <strong>{{ NOMBRES_FASE[p.actual.fase] }}</strong>{% if p.actual.detalle %}, {{ md(p.actual.detalle) }}{% endif %}</p>
+  <ol class="fases" aria-label="Fases del capítulo">
+    {% for f, hecha, es_actual in fases %}
+      <li class="{{ 'hecha' if hecha }} {{ 'actual' if es_actual }}">{{ NOMBRES_FASE[f] }}</li>
+    {% endfor %}
+  </ol>
+  <p><a class="boton" href="/capitulo/{{ p.actual.capitulo }}">Abrir el capítulo</a></p>
+</section>
+
+<div class="grilla">
+  <section class="tarjeta">
+    <h2>Próximo paso</h2>
+    {% if p.proximos_pasos %}
+      <p class="destacado">{{ md(p.proximos_pasos[0]) }}</p>
+      {% if p.proximos_pasos|length > 1 %}
+        <details><summary>Después ({{ p.proximos_pasos|length - 1 }})</summary>
+          <ol start="2">{% for paso in p.proximos_pasos[1:] %}<li>{{ md(paso) }}</li>{% endfor %}</ol>
+        </details>
+      {% endif %}
+    {% else %}<p class="vacio">Sin próximos pasos registrados.</p>{% endif %}
+  </section>
+
+  <section class="tarjeta">
+    <h2>Avance global</h2>
+    <p class="numero">{{ aprobados }} <span>de {{ total }} capítulos aprobados</span></p>
+    {{ barra(aprobados, total, "Capítulos aprobados") }}
+    <h3>Por módulo</h3>
+    <ul class="modulos">
+      {% for m in modulos %}
+        <li>
+          <span class="mod-nombre">M{{ m.modulo.numero }}. {{ m.modulo.titulo }}</span>
+          <span class="mod-cuenta">{{ m.aprobados }}/{{ m.total }}</span>
+          {{ barra(m.aprobados, m.total, "Módulo " ~ m.modulo.numero) }}
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <section class="tarjeta ancha">
+    <h2>Puntajes en el tiempo</h2>
+    {% if grafico %}{{ grafico }}<p class="nota">La línea marca el 80 %, el mínimo para aprobar una evaluación teórica.</p>
+    {% else %}<p class="vacio">Todavía no hay evaluaciones corregidas. El diagnóstico del cap. 0 aparece acá cuando se corrija.</p>{% endif %}
+  </section>
+
+  <section class="tarjeta">
+    <h2>Conceptos débiles</h2>
+    {% if debiles %}
+      <ul class="lista">
+        {% for c in debiles[:8] %}
+          <li><strong>{{ c.concepto }}</strong> <span class="meta">cap. {{ c.capitulo }} · último repaso: {{ c.ultimo_repaso or "nunca" }}</span></li>
+        {% endfor %}
+      </ul>
+    {% else %}<p class="vacio">No hay conceptos pendientes de repaso.</p>{% endif %}
+  </section>
+
+  <section class="tarjeta">
+    <h2>Lectura en curso</h2>
+    {% if leyendo %}
+      <ul class="lista">
+        {% for obra, l in leyendo %}
+          <li><a href="/bibliografia#obra-{{ l.id }}">{{ obra.titulo if obra else l.id }}</a>
+            {% if obra %}<span class="meta">{{ obra.autores|join(", ") }}</span>{% endif %}</li>
+        {% endfor %}
+      </ul>
+    {% else %}<p class="vacio">Ninguna. Elegí una en la <a href="/bibliografia?capitulo={{ p.actual.capitulo }}">bibliografía del capítulo</a>.</p>{% endif %}
+  </section>
+</div>
+{% endblock %}

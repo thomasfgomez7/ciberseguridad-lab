@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block titulo %}Bibliografía{% endblock %}
+{% block contenido %}
+<h1>Bibliografía</h1>
+<p class="intro">Lecturas complementarias del programa, verificadas. Marcá el estado y anotá lo que te llevás: se guarda en <code>progreso.yaml</code>. Es lo único que esta web escribe.</p>
+<form class="filtros" method="get" action="/bibliografia"
+      hx-get="/bibliografia" hx-target="#obras" hx-push-url="true"
+      hx-trigger="change, input from:#filtro-q delay:300ms">
+  <label>Buscar <input id="filtro-q" type="search" name="q" value="{{ filtros.q }}" placeholder="Título o autor"></label>
+  <label>Categoría
+    <select name="categoria"><option value="">Todas</option>
+      {% for k, v in CATEGORIAS.items() %}<option value="{{ k }}"{% if filtros.categoria == k %} selected{% endif %}>{{ v }}</option>{% endfor %}
+    </select></label>
+  <label>Capítulo
+    <select name="capitulo"><option value="">Todos</option>
+      {% for n, c in caps.items() %}<option value="{{ n }}"{% if filtros.capitulo == n|string %} selected{% endif %}>Cap. {{ n }}</option>{% endfor %}
+    </select></label>
+  <label>Tipo
+    <select name="tipo"><option value="">Todos</option>
+      {% for k, v in TIPOS_OBRA.items() %}<option value="{{ k }}"{% if filtros.tipo == k %} selected{% endif %}>{{ v }}</option>{% endfor %}
+    </select></label>
+  <label>Estado
+    <select name="estado"><option value="">Todos</option>
+      {% for k, v in ESTADOS_LECTURA.items() %}<option value="{{ k }}"{% if filtros.estado == k %} selected{% endif %}>{{ v }}</option>{% endfor %}
+    </select></label>
+  <noscript><button type="submit">Filtrar</button></noscript>
+</form>
+<div id="obras">{% include "_obras.html" %}</div>
+{% endblock %}
