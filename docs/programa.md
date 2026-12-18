@@ -6,7 +6,7 @@ Un capítulo se marca como completado con 80 % o más en la evaluación teórica
 
 ## Módulo 0 — Preparación
 
-- [ ] **Cap. 0. Entorno de laboratorio y diagnóstico inicial**
+- [x] **Cap. 0. Entorno de laboratorio y diagnóstico inicial**
   - **Objetivos:** Instalación y verificación de Docker, Docker Compose, WSL2 (en Windows), Wireshark, git y un editor. Estructura del repositorio de labs. Examen diagnóstico de 30 preguntas que cubra todo el programa, para calibrar el ritmo y marcar los capítulos donde puedo ir más rápido. Fast-track no significa saltear: en esos capítulos igual hago la evaluación completa.
 
 ## Módulo 1 — Fundamentos de redes
