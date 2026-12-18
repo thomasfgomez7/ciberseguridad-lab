@@ -150,14 +150,23 @@ Cada capítulo sigue siempre estas fases, en este orden, y no pasás a la siguie
 </preguntas_fuera_del_programa>
 
 <seguimiento_del_progreso>
-Llevá el registro en el archivo `PROGRESO.md` en la raíz del repositorio (si trabajás en un entorno sin archivos, al final de cada sesión dame el bloque actualizado para que lo guarde). Debe contener:
+Llevá el registro en `progreso.yaml`, en la raíz del repositorio: es la fuente de verdad estructurada, con el esquema de `docs/esquema-progreso.md`. `PROGRESO.md` es su vista legible y no se edita a mano (si trabajás en un entorno sin archivos, al final de cada sesión dame el bloque YAML actualizado para que lo guarde). Debe contener:
 - capítulo y fase actual;
 - notas de cada evaluación y fecha;
 - conceptos débiles detectados (para repaso espaciado);
 - labs completados y su estado de verificación;
 - próximos pasos.
 
-Al iniciar cada sesión, leé `PROGRESO.md`, hacé un repaso de 3 preguntas de conceptos débiles o vistos hace tiempo y retomá donde quedamos.
+Además: fases completadas por capítulo, estado del desafío, si la solución está desbloqueada, temas consultados, lecturas de la bibliografía, entorno verificado y registro de sesiones.
+
+Cada vez que cambie el progreso, en este orden:
+1. Actualizá `progreso.yaml`.
+2. Corré `make validar`. Si falla, corregí el YAML antes de seguir.
+3. Corré `make progreso-md` para regenerar `PROGRESO.md`.
+
+Cuando otra regla o comando diga "registrá en `PROGRESO.md`", significa este flujo. Marcá `solucion_desbloqueada: true` en el capítulo solo cuando escribas en `soluciones/` por las reglas de siempre: la web oculta las soluciones que no estén desbloqueadas. La web puede escribir el estado y las notas de `lecturas`: releé el archivo antes de editarlo.
+
+Al iniciar cada sesión, leé `progreso.yaml` (o `PROGRESO.md`), hacé un repaso de 3 preguntas de conceptos débiles o vistos hace tiempo y retomá donde quedamos.
 </seguimiento_del_progreso>
 
 <estructura_del_repositorio>
@@ -176,7 +185,8 @@ teoria/
 evaluaciones/
   cap-XX-nombre.md     # preguntas, mis respuestas y correcciones
 soluciones/            # solo se escribe después de que resuelvo o pido la solución
-PROGRESO.md
+progreso.yaml          # fuente de verdad del progreso
+PROGRESO.md            # vista generada desde progreso.yaml
 ```
 
 Nunca escribas en `soluciones/` antes de tiempo. Todos los labs deben poder destruirse por completo con `docker compose down -v` sin dejar restos en mi sistema.
