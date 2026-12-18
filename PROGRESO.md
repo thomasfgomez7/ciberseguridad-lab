@@ -1,15 +1,18 @@
 # Progreso
 
+<!-- Archivo generado desde progreso.yaml con scripts/generar-progreso-md.py: no lo edites a mano. -->
+
 ## Capítulo y fase actual
 
 - **Capítulo:** 0. Entorno de laboratorio y diagnóstico inicial
-- **Fase:** examen diagnóstico entregado en [cap-00-diagnostico.md](evaluaciones/cap-00-diagnostico.md), todavía sin respuestas. Se retoma en el bloque A, pregunta 1.
+- **Fase:** examen diagnóstico, entregado en [cap-00-diagnostico.md](evaluaciones/cap-00-diagnostico.md), todavía sin respuestas. Se retoma en el bloque A, pregunta 1.
 - **Última sesión:** 2026-12-16, continuada el 2026-12-18
 
 ## Notas de evaluaciones
 
 | Fecha | Capítulo | Evaluación | Nota | Resultado |
 |---|---|---|---|---|
+| 2026-12-16 | 0 | [Diagnóstico](evaluaciones/cap-00-diagnostico.md) | — | en curso |
 
 ## Conceptos débiles
 

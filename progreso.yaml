@@ -1,0 +1,75 @@
+# Fuente de verdad del progreso. Esquema: docs/esquema-progreso.md
+# Después de editarlo: `make validar` y `make progreso-md` (regenera PROGRESO.md).
+# Los capítulos que no figuran en `capitulos` están pendientes.
+version: 1
+
+actual:
+  capitulo: 0
+  fase: diagnostico
+  detalle: >-
+    entregado en [cap-00-diagnostico.md](evaluaciones/cap-00-diagnostico.md),
+    todavía sin respuestas. Se retoma en el bloque A, pregunta 1.
+
+capitulos:
+  0:
+    estado: en_curso
+    fases_completadas: [entorno]
+    evaluaciones:
+      - fecha: 2026-12-16
+        tipo: diagnostico
+        estado: en_curso
+        total: 30
+        archivo: evaluaciones/cap-00-diagnostico.md
+        notas: 30 preguntas en 3 bloques (A, B y C); todavía sin respuestas.
+
+conceptos_debiles: []
+
+temas_consultados: []
+
+lecturas: []
+
+proximos_pasos:
+  - Responder el bloque A del examen diagnóstico (preguntas 1 a 10), con confianza A, M o B en
+    cada una. Corregirlo con el subagente `evaluador` antes de pasar al bloque B.
+  - Responder y corregir los bloques B y C.
+  - Marcar los capítulos con ritmo rápido según el resultado y registrar los conceptos débiles.
+  - Antes del próximo commit, decidir si `PROGRESO.md` y `evaluaciones/` se publican, porque el
+    repositorio es público.
+
+entorno:
+  verificado: 2026-12-16
+  notas: Wireshark, el 2026-12-18.
+  componentes:
+    - componente: macOS 27.2.1, Apple M4 Pro, 24 GB de RAM, 169 GB libres
+      estado: ok
+    - componente: Docker 29.10.2 (arm64), Compose 5.8.1, 11,6 GiB de RAM para Docker
+      estado: ok
+    - componente: "`mentor/toolbox:1.0` (arm64, sin root)"
+      estado: ok
+    - componente: git, make, Python 3, VS Code
+      estado: ok
+    - componente: Rutas locales en `10.0.0.0/8`
+      estado: ok
+      nota: ninguna
+    - componente: Wireshark 5.0.0 (`wireshark-app`)
+      estado: ok
+    - componente: UTM
+      estado: pendiente
+      nota: falta, recién hace falta en el capítulo 7 (opcional)
+
+repositorio:
+  - fecha: 2026-12-16
+    cambio: >-
+      [thomasfgomez7/ciberseguridad-lab](https://github.com/thomasfgomez7/ciberseguridad-lab)
+      pasa a público. Antes se revisó el historial: sin secretos y con el correo del autor ya
+      visible en otros repos públicos.
+  - fecha: 2026-12-16
+    cambio: Activados en GitHub el escaneo de secretos y la *push protection*.
+
+sesiones:
+  - numero: 1
+    inicio: 2026-12-16
+    fin: 2026-12-18
+    resumen: >-
+      entorno verificado, Wireshark instalado y examen diagnóstico escrito. El repo pasó a
+      público con protección de secretos. Sin evaluaciones corregidas.
